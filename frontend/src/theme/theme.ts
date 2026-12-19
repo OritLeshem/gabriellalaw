@@ -19,6 +19,15 @@ export const bodyText = '#263B35'
 export const lineC = 'rgba(14,59,50,0.12)'
 export const lineLight = 'rgba(255,255,255,0.20)'
 
+/* Three distinct bands, so the sticky navbar, the closing banner and the
+ * footer never read as one dark mass when they meet on screen:
+ * navbar `green` -> banner light sage -> footer darker than either. */
+export const bannerBg = '#E2EDE6'
+export const bannerText = '#0E3B32'
+export const footerBg = '#102622'
+export const footerText = '#FFFFFF'
+export const footerSecondary = '#CEDBD5'
+
 const sans = ['Heebo', '"Helvetica Neue"', 'Arial', 'sans-serif'].join(',')
 const serif = ['"Frank Ruhl Libre"', 'Georgia', '"Times New Roman"', 'serif'].join(',')
 export const fonts = { sans, serif }

@@ -7,18 +7,27 @@ import FacebookIcon from '@mui/icons-material/Facebook'
 import InstagramIcon from '@mui/icons-material/Instagram'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import { contact, help, legal, nav, footerBlurb } from '../content/site'
-import { greenDeep, mint, lineLight } from '../theme/theme'
+import { mint, footerBg, footerText, footerSecondary } from '../theme/theme'
+
+/** the footer is the darkest band on the page, below the light closing
+ *  banner - the three areas read as three, not one */
+const footerLink = '#E4EEE9'
+/** quieter than the body rules, because the ground here is already dark */
+const footerLine = 'rgba(255,255,255,0.12)'
 
 const linkSx = {
   display: 'inline-flex',
   alignItems: 'center',
   minHeight: 44,
-  color: 'rgba(255,255,255,0.86)',
-  fontSize: '1rem',
+  color: footerLink,
+  fontSize: '16px',
   '&:hover': { color: mint },
 }
 
-const metaSx = { fontSize: '0.9375rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.7 }
+/** footer navigation sits a step below the contact details */
+const navLinkSx = { ...linkSx, fontSize: { xs: '15px', md: '16px' } }
+
+const metaSx = { fontSize: '15px', color: footerSecondary, lineHeight: 1.7 }
 
 /** phone numbers and e-mail addresses are latin: isolate them so RTL
  *  neighbours cannot reorder the digits around them */
@@ -35,7 +44,10 @@ const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ bgcolor: greenDeep, color: '#fff', pt: { xs: 6, md: 8 }, pb: 2 }}>
+    <Box
+      component="footer"
+      sx={{ bgcolor: footerBg, color: footerText, pt: { xs: 5, md: 7 }, pb: { xs: 3, md: 4 } }}
+    >
       <Container>
         <Box
           sx={{
@@ -47,7 +59,10 @@ export default function Footer() {
         >
           {/* right column in RTL: who this is */}
           <Box>
-            <Typography component="p" sx={{ fontSize: '1.25rem', fontWeight: 600 }}>
+            <Typography
+              component="p"
+              sx={{ fontSize: { xs: '21px', md: '24px' }, fontWeight: 600, color: footerText }}
+            >
               {contact.name}
             </Typography>
             <Typography sx={{ ...metaSx, mt: 0.5, mb: 2 }}>{contact.role}</Typography>
@@ -66,7 +81,7 @@ export default function Footer() {
             <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
               {nav.map((n) => (
                 <Box component="li" key={n.to}>
-                  <Link component={RouterLink} to={n.to} sx={linkSx}>
+                  <Link component={RouterLink} to={n.to} sx={navLinkSx}>
                     {n.label}
                   </Link>
                 </Box>
@@ -110,14 +125,14 @@ export default function Footer() {
         </Box>
 
         {/* crisis lines - kept because of who this site is for */}
-        <Typography sx={{ ...metaSx, borderTop: `1px solid ${lineLight}`, pt: 2.5, pb: 2.5 }}>
+        <Typography sx={{ ...metaSx, borderTop: `1px solid ${footerLine}`, pt: 2.5, pb: 2.5 }}>
           {help.text}
           {' · '}
-          <Link href={`tel:${help.women}`} sx={{ color: mint, fontWeight: 600 }}>
+          <Link href={`tel:${help.women}`} sx={{ color: footerLink, fontWeight: 600, '&:hover': { color: mint } }}>
             <Ltr>{help.women}</Ltr>
           </Link>
           {' (לנשים) · '}
-          <Link href={`tel:${help.men}`} sx={{ color: mint, fontWeight: 600 }}>
+          <Link href={`tel:${help.men}`} sx={{ color: footerLink, fontWeight: 600, '&:hover': { color: mint } }}>
             <Ltr>{help.men}</Ltr>
           </Link>
           {' (לגברים)'}
@@ -126,7 +141,7 @@ export default function Footer() {
         {/* required by law: accessibility statement, privacy policy, advocacy disclaimer */}
         <Box
           sx={{
-            borderTop: `1px solid ${lineLight}`,
+            borderTop: `1px solid ${footerLine}`,
             pt: 2.5,
             display: 'flex',
             flexWrap: 'wrap',
@@ -137,13 +152,13 @@ export default function Footer() {
         >
           <Typography sx={{ ...metaSx, maxWidth: 620 }}>{legal}</Typography>
           <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 2.5 }}>
-            <Link component={RouterLink} to="/accessibility" sx={{ ...linkSx, color: mint, fontWeight: 600, fontSize: '0.9375rem' }}>
+            <Link component={RouterLink} to="/accessibility" sx={{ ...linkSx, fontWeight: 600, fontSize: '15px' }}>
               הצהרת נגישות
             </Link>
-            <Link component={RouterLink} to="/privacy" sx={{ ...linkSx, color: mint, fontWeight: 600, fontSize: '0.9375rem' }}>
+            <Link component={RouterLink} to="/privacy" sx={{ ...linkSx, fontWeight: 600, fontSize: '15px' }}>
               מדיניות פרטיות
             </Link>
-            <Typography component="span" sx={metaSx}>
+            <Typography component="span" sx={{ ...metaSx, fontSize: { xs: '13px', md: '14px' } }}>
               © {year} {contact.name}
             </Typography>
           </Box>

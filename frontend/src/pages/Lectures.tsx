@@ -3,7 +3,7 @@ import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import { lectures, contact } from '../content/site'
-import { green, cream, greenSoft, lineC, fonts, sectionPy, textMax } from '../theme/theme'
+import { green, cream, greenSoft, lineC, fonts, sectionPy, textMax, bannerBg, bannerText } from '../theme/theme'
 import PageHero from '../components/PageHero'
 import lectureHall from '../assets/lecture-hall.jpg'
 
@@ -152,7 +152,13 @@ export default function Lectures() {
       </Box>
 
       {/* ---- practical information, and the booking call ---- */}
-      <Box component="section" aria-labelledby="practical-title" sx={{ bgcolor: green, color: '#fff', py: sectionPy }}>
+      {/* the page's closing band: light sage, so it does not merge with the
+          dark footer directly beneath it */}
+      <Box
+        component="section"
+        aria-labelledby="practical-title"
+        sx={{ bgcolor: bannerBg, color: bannerText, py: sectionPy }}
+      >
         <Container>
           <Typography id="practical-title" variant="h2" sx={{ mb: { xs: 3.5, md: 5 } }}>
             {lectures.practical.title}
@@ -168,7 +174,7 @@ export default function Lectures() {
           >
             {lectures.practical.items.map((it) => (
               <Box key={it.term}>
-                <Box component="dt" sx={{ fontWeight: 600, fontSize: '1rem', opacity: 0.75, mb: 1 }}>
+                <Box component="dt" sx={{ fontWeight: 600, fontSize: '1rem', color: greenSoft, mb: 1 }}>
                   {it.term}
                 </Box>
                 <Box component="dd" sx={{ m: 0, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, lineHeight: 1.6 }}>
@@ -178,7 +184,8 @@ export default function Lectures() {
             ))}
           </Box>
           <Box sx={{ mt: { xs: 5, md: 7 } }}>
-            <Button variant="contained" color="secondary" href={contact.phoneHref}>
+            {/* solid green on the sage ground - mint would all but vanish here */}
+            <Button variant="contained" color="primary" href={contact.phoneHref}>
               {lectures.cta}
             </Button>
           </Box>
