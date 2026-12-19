@@ -14,9 +14,18 @@ export default function Logo() {
       alt={`${contact.name}, ${contact.role}`}
       width={250}
       height={50}
-      // flexShrink:0 - without it the header's flex row squashes the artwork
-      // horizontally on a narrow phone instead of leaving it alone
-      sx={{ display: 'block', flexShrink: 0, height: { xs: 36, md: 48 }, width: 'auto' }}
+      /* flexShrink:0 - without it the header's flex row squashes the artwork
+       * horizontally instead of leaving it alone. The width is set rather
+       * than the height so the artwork scales with the viewport: on a 320px
+       * phone the logo, the phone number and the menu button have to share
+       * one line, and a fixed 180px logo cannot leave room for them.
+       * Height follows from the 5:1 artwork, so desktop is unchanged at 48px. */
+      sx={{
+        display: 'block',
+        flexShrink: 0,
+        width: { xs: 'clamp(115px, 36vw, 180px)', md: 240 },
+        height: 'auto',
+      }}
     />
   )
 }

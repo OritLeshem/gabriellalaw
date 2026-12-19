@@ -21,15 +21,15 @@ function PhonePill({ compact, sx }: { compact?: boolean; sx?: SxProps<Theme> }) 
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: { xs: 0.6, md: 1 },
+        gap: { xs: 0.5, md: 1 },
         border: `1px solid ${mint}`,
         borderRadius: 999,
-        px: compact ? { xs: 1.35, md: 2 } : { xs: 1.35, md: 2.25 },
+        px: compact ? { xs: 1, md: 2 } : { xs: 1.35, md: 2.25 },
         py: compact ? { xs: 0.5, md: 0.9 } : { xs: 0.5, md: 1.05 },
         bgcolor: mint,
         color: green,
         fontWeight: 700,
-        fontSize: { xs: '0.8125rem', md: '0.9375rem' },
+        fontSize: { xs: '0.78rem', md: '0.9375rem' },
         whiteSpace: 'nowrap',
         minHeight: 44,
         transition: 'background-color .3s, color .3s',
@@ -37,7 +37,17 @@ function PhonePill({ compact, sx }: { compact?: boolean; sx?: SxProps<Theme> }) 
         ...sx,
       }}
     >
-      <PhoneIcon sx={{ fontSize: { xs: 14, md: 16 } }} aria-hidden />
+      {/* the icon is the first thing to go on a narrow phone: below 400px
+          the logo, the number and the menu button need every pixel to stay
+          on one line, and the number reads as a number without it */}
+      <PhoneIcon
+        sx={{
+          fontSize: { xs: 13, md: 16 },
+          display: 'none',
+          '@media (min-width:400px)': { display: 'inline-block' },
+        }}
+        aria-hidden
+      />
       {/* latin digits inside Hebrew text: isolate so they cannot be reordered */}
       <Box component="span" dir="ltr" sx={{ unicodeBidi: 'isolate' }}>
         {contact.phoneDisplay}
@@ -78,12 +88,15 @@ export default function Header() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            flexWrap: { xs: 'wrap', sm: 'nowrap' },
+            /* never wrap: wrapping is what dropped the menu button onto a
+               row of its own, and on a 320px phone the logo, the number and
+               the button each took a line. They are sized to fit instead. */
+            flexWrap: 'nowrap',
             gap: { xs: 1, md: 2 },
             py: { xs: 1.5, md: 1.75 },
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: { xs: 1.25, sm: 2 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'nowrap', minWidth: 0, gap: { xs: 1, sm: 2 } }}>
             <Box component={RouterLink} to="/" sx={{ color: '#fff' }}>
               <Logo />
             </Box>
@@ -170,9 +183,6 @@ export default function Header() {
                 {n.label}
               </Typography>
             ))}
-          </Box>
-          <Box sx={{ mt: 'auto' }}>
-            <PhonePill compact />
           </Box>
         </Box>
       </Drawer>
