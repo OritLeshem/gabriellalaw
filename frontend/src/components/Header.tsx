@@ -29,15 +29,19 @@ function PhonePill({ compact, sx }: { compact?: boolean; sx?: SxProps<Theme> }) 
         bgcolor: mint,
         color: green,
         fontWeight: 700,
-        fontSize: { xs: '0.84rem', md: '0.92rem' },
+        fontSize: { xs: '0.8125rem', md: '0.9375rem' },
         whiteSpace: 'nowrap',
+        minHeight: 44,
         transition: 'background-color .3s, color .3s',
         '&:hover': { bgcolor: mintDark, borderColor: mintDark },
         ...sx,
       }}
     >
-      <PhoneIcon sx={{ fontSize: { xs: 14, md: 16 } }} />
-      {contact.phoneDisplay}
+      <PhoneIcon sx={{ fontSize: { xs: 14, md: 16 } }} aria-hidden />
+      {/* latin digits inside Hebrew text: isolate so they cannot be reordered */}
+      <Box component="span" dir="ltr" sx={{ unicodeBidi: 'isolate' }}>
+        {contact.phoneDisplay}
+      </Box>
     </Box>
   )
 }
@@ -65,7 +69,7 @@ export default function Header() {
         top: 0,
         zIndex: 1100,
         transition: 'box-shadow .3s',
-        boxShadow: scrolled ? '0 6px 24px rgba(10,44,37,0.28)' : 'none',
+        boxShadow: scrolled ? '0 1px 0 rgba(255,255,255,0.14)' : 'none',
       }}
     >
       <Container>
@@ -74,7 +78,8 @@ export default function Header() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 2,
+            flexWrap: { xs: 'wrap', sm: 'nowrap' },
+            gap: { xs: 1, md: 2 },
             py: { xs: 1.5, md: 1.75 },
           }}
         >
@@ -102,8 +107,11 @@ export default function Header() {
                   aria-current={active ? 'page' : undefined}
                   sx={{
                     color: '#fff',
-                    fontSize: '0.98rem',
-                    fontWeight: active ? 700 : 500,
+                    fontSize: '1rem',
+                    fontWeight: active ? 600 : 400,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: 44,
                     pb: 0.4,
                     borderBottom: `2px solid ${active ? '#fff' : 'transparent'}`,
                     transition: 'border-color .25s',
@@ -121,7 +129,8 @@ export default function Header() {
           <IconButton
             onClick={() => setOpen(true)}
             aria-label="תפריט"
-            sx={{ display: { xs: 'inline-flex', md: 'none' }, color: '#fff' }}
+            aria-expanded={open}
+            sx={{ display: { xs: 'inline-flex', md: 'none' }, color: '#fff', width: 44, height: 44 }}
           >
             <MenuIcon />
           </IconButton>
@@ -136,7 +145,7 @@ export default function Header() {
       >
         <Box sx={{ p: 2.5, display: 'flex', flexDirection: 'column', height: '100%' }}>
           <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
-            <IconButton onClick={() => setOpen(false)} aria-label="סגירה" sx={{ color: '#fff' }}>
+            <IconButton onClick={() => setOpen(false)} aria-label="סגירת התפריט" sx={{ color: '#fff', width: 44, height: 44 }}>
               <CloseIcon />
             </IconButton>
           </Box>
@@ -150,8 +159,10 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 sx={{
                   color: '#fff',
-                  fontSize: '1.35rem',
-                  fontWeight: 700,
+                  fontSize: '1.3rem',
+                  fontWeight: 600,
+                  display: 'block',
+                  minHeight: 44,
                   py: 1.5,
                   borderBottom: `1px solid ${lineLight}`,
                 }}

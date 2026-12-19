@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { pageSeo, siteMeta } from './content/site'
 import Home from './pages/Home'
 import About from './pages/About'
 import Practice from './pages/Practice'
@@ -12,23 +13,32 @@ import News from './pages/News'
 import Accessibility from './pages/Accessibility'
 import Privacy from './pages/Privacy'
 
-const titles: Record<string, string> = {
-  '/': 'עו"ד גבריאלה ליברמן | ליווי משפטי לנפגעות ונפגעי עבירות מין ואלימות',
-  '/about': 'אודות | עו"ד גבריאלה ליברמן',
-  '/practice': 'תחומי עיסוק | עו"ד גבריאלה ליברמן',
-  '/lectures': 'המסיבה - הרצאה לנוער ולהורים | עו"ד גבריאלה ליברמן',
-  '/press': 'בתקשורת | עו"ד גבריאלה ליברמן',
-  '/accessibility': 'הצהרת נגישות | עו"ד גבריאלה ליברמן',
-  '/privacy': 'מדיניות פרטיות | עו"ד גבריאלה ליברמן',
+/** set a <meta> or <link> that index.html already carries, by attribute */
+function setMeta(selector: string, attr: 'content' | 'href', value: string) {
+  const el = document.head.querySelector(selector)
+  if (el) el.setAttribute(attr, value)
 }
 
 function RouteEffects() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+
   useEffect(() => {
-    window.scrollTo(0, 0)
-    const title = titles[pathname] ?? titles['/']
-    document.title = title
+    // a deep link brings its own scroll target - the page that owns the anchor
+    // scrolls to it, so do not fight it from here
+    if (!hash) window.scrollTo(0, 0)
+  }, [pathname, hash])
+
+  useEffect(() => {
+    const seo = pageSeo[pathname] ?? pageSeo['/']
+    const url = `${siteMeta.origin}${pathname === '/' ? '/' : pathname}`
+    document.title = seo.title
+    setMeta('meta[name="description"]', 'content', seo.description)
+    setMeta('link[rel="canonical"]', 'href', url)
+    setMeta('meta[property="og:title"]', 'content', seo.title)
+    setMeta('meta[property="og:description"]', 'content', seo.description)
+    setMeta('meta[property="og:url"]', 'content', url)
   }, [pathname])
+
   return null
 }
 

@@ -1,104 +1,87 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
-import Collapse from '@mui/material/Collapse'
-import { practice } from '../content/site'
-import { green, card, lineC } from '../theme/theme'
+import { practice, home } from '../content/site'
+import { green, sectionPy, textMax } from '../theme/theme'
 import PageHero from '../components/PageHero'
-import signing from '../assets/signing.jpg'
+import AccordionItem from '../components/AccordionItem'
+import CtaBand from '../components/CtaBand'
+import signing from '../assets/signing.webp'
 
 export default function Practice() {
-  const [open, setOpen] = useState<number | null>(0)
+  const { hash } = useLocation()
+  const hashId = decodeURIComponent(hash.replace('#', ''))
+  const fromHash = practice.items.some((it) => it.id === hashId) ? hashId : null
+
+  // which panel is open is derived, not stored twice: the URL decides it until
+  // the reader clicks something, and the click is remembered against the hash
+  // it was made under, so a later back or forward hands control back to the URL
+  const [choice, setChoice] = useState<{ hash: string; id: string | null } | null>(null)
+  const open = choice && choice.hash === hash ? choice.id : fromHash
+  const toggle = (id: string) => setChoice({ hash, id: open === id ? null : id })
+
+  // deep links: /practice#civil brings that panel into view. Runs on every hash
+  // change, so back and forward work and a pasted URL behaves like a click.
+  useEffect(() => {
+    const id = decodeURIComponent(hash.replace('#', ''))
+    if (!id || !practice.items.some((it) => it.id === id)) return
+    const el = document.getElementById(id)
+    if (!el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // one frame later, so the panel has opened before the position is measured.
+    // scroll-margin-top on [id] keeps the row clear of the sticky header.
+    const frame = requestAnimationFrame(() =>
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }),
+    )
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
 
   return (
     <>
       <PageHero image={signing} title={practice.heroTitle} lead={practice.heroLead} scrim />
 
-      <Box sx={{ py: { xs: 5, md: 8 } }}>
+      {/* what to do now */}
+      <Box component="section" aria-labelledby="practice-intro-title" sx={{ pt: sectionPy, pb: { xs: 2, md: 3 } }}>
         <Container>
-          <Box sx={{ display: 'grid', gap: 2 }}>
-            {practice.items.map((it, i) => {
-              const isOpen = open === i
-              return (
-                <Box
-                  key={it.title}
-                  sx={{
-                    bgcolor: card,
-                    borderRadius: 4,
-                    border: `1px solid ${lineC}`,
-                    overflow: 'hidden',
-                    transition: 'box-shadow .25s',
-                    boxShadow: isOpen ? '0 10px 30px rgba(14,59,50,0.09)' : 'none',
-                  }}
-                >
-                  <Box
-                    component="button"
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    aria-expanded={isOpen}
-                    sx={{
-                      width: '100%',
-                      bgcolor: 'transparent',
-                      border: 0,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 2,
-                      px: { xs: 2.5, md: 4 },
-                      py: { xs: 2.5, md: 3 },
-                      textAlign: 'start',
-                      font: 'inherit',
-                    }}
-                  >
-                    <Typography
-                      variant="h4"
-                      component="h2"
-                      sx={{ color: green, fontSize: { xs: '1.15rem', md: '1.4rem' } }}
-                    >
-                      {it.title}
-                    </Typography>
-                    {/* plus / minus */}
-                    <Box
-                      aria-hidden
-                      sx={{
-                        position: 'relative',
-                        width: 20,
-                        height: 20,
-                        flexShrink: 0,
-                        '&::before, &::after': {
-                          content: '""',
-                          position: 'absolute',
-                          bgcolor: green,
-                          borderRadius: 1,
-                          transition: 'transform .35s',
-                        },
-                        '&::before': { insetInline: 0, top: '50%', height: '2.5px', mt: '-1.25px' },
-                        '&::after': {
-                          insetBlock: 0,
-                          insetInlineStart: '50%',
-                          width: '2.5px',
-                          ml: '-1.25px',
-                          transform: isOpen ? 'scaleY(0)' : 'scaleY(1)',
-                        },
-                      }}
-                    />
-                  </Box>
-
-                  <Collapse in={isOpen} timeout={340} unmountOnExit>
-                    <Box sx={{ px: { xs: 2.5, md: 4 }, pb: { xs: 3, md: 4 } }}>
-                      <Typography sx={{ color: 'text.secondary', maxWidth: 760 }}>
-                        {it.body}
-                      </Typography>
-                    </Box>
-                  </Collapse>
-                </Box>
-              )
-            })}
+          <Box sx={{ maxWidth: 900, mx: 'auto' }}>
+            <Typography id="practice-intro-title" variant="h2" sx={{ color: green, mb: 3 }}>
+              {practice.intro.title}
+            </Typography>
+            {practice.intro.paras.map((p) => (
+              <Typography key={p} sx={{ color: 'text.secondary', mb: 2.5, maxWidth: textMax }}>
+                {p}
+              </Typography>
+            ))}
           </Box>
         </Container>
       </Box>
+
+      <Box component="section" sx={{ pb: sectionPy }}>
+        <Container>
+          <Box sx={{ maxWidth: 900, mx: 'auto' }}>
+            {practice.items.map((it) => (
+              <AccordionItem
+                key={it.id}
+                id={it.id}
+                title={it.title}
+                headingComponent="h2"
+                open={open === it.id}
+                onToggle={() => toggle(it.id)}
+              >
+                {it.paragraphs.map((p) => (
+                  <Typography key={p} sx={{ color: 'text.secondary', mb: 2, maxWidth: textMax, '&:last-of-type': { mb: 0 } }}>
+                    {p}
+                  </Typography>
+                ))}
+              </AccordionItem>
+            ))}
+          </Box>
+        </Container>
+      </Box>
+
+      <CtaBand text={home.closing.title} supporting={home.closing.body} />
     </>
   )
 }

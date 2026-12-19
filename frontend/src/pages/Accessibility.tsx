@@ -3,12 +3,12 @@ import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import Link from '@mui/material/Link'
 import { accessibility as a11y, contact } from '../content/site'
-import { green, cream, card, lineC, mint, greenSoft } from '../theme/theme'
+import { green, cream, card, lineC, mint, greenSoft, sectionPy } from '../theme/theme'
 
 export default function Accessibility() {
   return (
     <>
-      <Box sx={{ bgcolor: green, color: cream, py: { xs: 5, md: 8 } }}>
+      <Box sx={{ bgcolor: green, color: cream, py: sectionPy }}>
         <Container>
           <Typography variant="h1" sx={{ color: cream, mb: 1.5 }}>
             {a11y.title}
@@ -19,7 +19,7 @@ export default function Accessibility() {
         </Container>
       </Box>
 
-      <Box sx={{ bgcolor: cream, py: { xs: 5, md: 8 } }}>
+      <Box sx={{ bgcolor: cream, py: sectionPy }}>
         <Container>
           <Box sx={{ maxWidth: 860, mx: 'auto' }}>
             {a11y.intro.map((t) => (
@@ -30,7 +30,7 @@ export default function Accessibility() {
 
             {a11y.sections.map((s) => (
               <Box key={s.title} sx={{ mt: { xs: 4, md: 5.5 } }}>
-                <Typography variant="h3" component="h2" sx={{ color: green, mb: 2, fontSize: { xs: '1.3rem', md: '1.6rem' } }}>
+                <Typography variant="h3" component="h2" sx={{ color: green, mb: 2 }}>
                   {s.title}
                 </Typography>
                 {s.paras?.map((t) => (
@@ -64,7 +64,7 @@ export default function Accessibility() {
                 p: { xs: 3, md: 4.5 },
               }}
             >
-              <Typography variant="h3" component="h2" sx={{ color: green, mb: 2, fontSize: { xs: '1.3rem', md: '1.6rem' } }}>
+              <Typography variant="h3" component="h2" sx={{ color: green, mb: 2 }}>
                 {a11y.feedback.title}
               </Typography>
               <Typography sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 3 }}>

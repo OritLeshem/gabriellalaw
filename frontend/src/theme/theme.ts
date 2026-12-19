@@ -17,7 +17,18 @@ const sans = ['Heebo', '"Helvetica Neue"', 'Arial', 'sans-serif'].join(',')
 const serif = ['"Frank Ruhl Libre"', 'Georgia', '"Times New Roman"', 'serif'].join(',')
 export const fonts = { sans, serif }
 
-const fluid = (min: number, vw: number, max: number) => `clamp(${min}rem, ${vw}vw, ${max}rem)`
+// px -> rem at the 16px root, so the scale below can be read in the same
+// units the design spec is written in
+const rem = (px: number) => px / 16
+/** fluid type: `min` px on the smallest screen, `max` px from the desktop
+ *  breakpoint up, interpolated on viewport width in between */
+const fluid = (min: number, vw: number, max: number) =>
+  `clamp(${rem(min)}rem, ${vw}vw, ${rem(max)}rem)`
+
+/** section rhythm: 48 / 64 / 88px, the spec's vertical padding */
+export const sectionPy = { xs: 6, sm: 8, md: 11 }
+/** comfortable Hebrew measure for running text */
+export const textMax = 760
 
 const theme = createTheme({
   direction: 'rtl',
@@ -31,18 +42,19 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: sans,
-    h1: { fontWeight: 800, fontSize: fluid(1.9, 4.2, 3.3), lineHeight: 1.18, letterSpacing: '-0.01em' },
-    h2: { fontWeight: 800, fontSize: fluid(1.6, 3.2, 2.5), lineHeight: 1.22 },
-    h3: { fontWeight: 700, fontSize: fluid(1.35, 2.4, 1.9), lineHeight: 1.3 },
-    h4: { fontWeight: 700, fontSize: fluid(1.2, 1.9, 1.5), lineHeight: 1.35 },
-    h5: { fontWeight: 700, fontSize: '1.25rem' },
-    h6: { fontWeight: 700, fontSize: '1.05rem' },
-    subtitle1: { fontSize: fluid(1, 1.35, 1.2), lineHeight: 1.65, fontWeight: 400 },
-    body1: { fontSize: '1.02rem', lineHeight: 1.85 },
-    body2: { fontSize: '0.95rem', lineHeight: 1.8 },
-    button: { fontWeight: 700 },
+    // 36 -> 60, 30 -> 42, 23 -> 28, body 17 -> 19, secondary 15 -> 16
+    h1: { fontWeight: 700, fontSize: fluid(36, 4.6, 60), lineHeight: 1.2, letterSpacing: '-0.01em' },
+    h2: { fontWeight: 700, fontSize: fluid(30, 3.4, 42), lineHeight: 1.25 },
+    h3: { fontWeight: 600, fontSize: fluid(23, 2.2, 28), lineHeight: 1.3 },
+    h4: { fontWeight: 600, fontSize: fluid(20, 1.8, 24), lineHeight: 1.35 },
+    h5: { fontWeight: 600, fontSize: fluid(18, 1.5, 21), lineHeight: 1.35 },
+    h6: { fontWeight: 600, fontSize: fluid(17, 1.3, 19), lineHeight: 1.35 },
+    subtitle1: { fontSize: fluid(17, 1.5, 21), lineHeight: 1.7, fontWeight: 400 },
+    body1: { fontSize: fluid(17, 1.3, 19), lineHeight: 1.8 },
+    body2: { fontSize: fluid(15, 1.1, 16), lineHeight: 1.8 },
+    button: { fontWeight: 600 },
   },
-  shape: { borderRadius: 16 },
+  shape: { borderRadius: 6 },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
@@ -69,8 +81,7 @@ const theme = createTheme({
           color: green,
           fontWeight: 700,
           padding: '12px 22px',
-          borderRadius: 999,
-          boxShadow: '0 8px 24px rgba(10,44,37,0.35)',
+          borderRadius: 6,
           transition: 'top .2s ease',
           '&:focus': { top: 14 },
         },
@@ -100,6 +111,8 @@ const theme = createTheme({
           paddingInline: 30,
           paddingBlock: 13,
           fontSize: '1rem',
+          // WCAG 2.5.8 - comfortable target on touch
+          minHeight: 48,
           transition: 'background-color .3s, color .3s, transform .25s',
         },
       },
@@ -123,9 +136,10 @@ const theme = createTheme({
       defaultProps: { maxWidth: false },
       styleOverrides: {
         root: {
-          maxWidth: 1280,
-          paddingInline: 'clamp(1rem, 4vw, 3rem)',
-          '@media (min-width:600px)': { paddingInline: 'clamp(1rem, 4vw, 3rem)' },
+          // 1200px of content on desktop, 20px gutters on a phone
+          maxWidth: 1200,
+          paddingInline: 'clamp(1.25rem, 4vw, 3rem)',
+          '@media (min-width:600px)': { paddingInline: 'clamp(1.25rem, 4vw, 3rem)' },
         },
       },
     },

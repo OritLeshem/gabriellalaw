@@ -5,85 +5,87 @@ import Typography from '@mui/material/Typography'
 import Collapse from '@mui/material/Collapse'
 import ButtonBase from '@mui/material/ButtonBase'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { news } from '../content/site'
-import { green, greenSoft, card, mint, lineC } from '../theme/theme'
+import type { NewsItem } from '../content/site'
+import { green, greenSoft, lineC, sectionPy, textMax } from '../theme/theme'
 import PageHero from '../components/PageHero'
-import courtroom from '../assets/news-courtroom.jpg'
+import courtroom from '../assets/news-courtroom.webp'
 
-function Case({ item, index }: { item: (typeof news.items)[number]; index: number }) {
+/** one ruling. Reading order: topic, headline, court and date when known,
+ *  summary, outcome, then the full text behind a toggle. */
+function Case({ item, index }: { item: NewsItem; index: number }) {
   const [open, setOpen] = useState(false)
   const [lead, ...rest] = item.paras
   const panelId = `case-${index}-body`
+  const meta = [item.court, item.date].filter(Boolean).join(' · ')
 
   return (
-    <Box
-      component="article"
-      sx={{
-        bgcolor: card,
-        borderRadius: 4,
-        border: `1px solid ${lineC}`,
-        p: { xs: 3, md: 4 },
-      }}
-    >
-      {/* the outcome first — it is what a reader is scanning for */}
-      <Box
-        sx={{
-          display: 'inline-block',
-          bgcolor: mint,
-          color: green,
-          fontWeight: 800,
-          fontSize: { xs: '0.85rem', md: '0.92rem' },
-          borderRadius: 999,
-          px: 1.75,
-          py: 0.6,
-          mb: 2,
-        }}
-      >
-        {item.outcome}
-      </Box>
-
-      <Typography
-        variant="h4"
-        component="h2"
-        sx={{ color: green, lineHeight: 1.4, mb: 2, fontSize: { xs: '1.2rem', md: '1.5rem' } }}
-      >
+    <Box component="article" sx={{ borderBottom: `1px solid ${lineC}`, py: { xs: 4, md: 5 }, '&:first-of-type': { pt: 0 } }}>
+      <Typography sx={{ color: greenSoft, fontWeight: 600, letterSpacing: '0.06em', mb: 1.25 }}>
         {item.kind}
       </Typography>
 
-      <Typography sx={{ color: 'text.secondary', lineHeight: 1.95 }}>{lead}</Typography>
+      <Typography variant="h3" component="h2" sx={{ color: green, mb: 1.5 }}>
+        {item.title}
+      </Typography>
+
+      {/* court and date appear only where the data exists */}
+      {meta && (
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5 }}>
+          {meta}
+        </Typography>
+      )}
+
+      <Typography sx={{ color: 'text.secondary', maxWidth: textMax }}>{lead}</Typography>
+
+      {/* the sum is a fact about the case, not a headline */}
+      <Typography variant="body2" sx={{ color: green, fontWeight: 600, mt: 2 }}>
+        {item.outcome}
+      </Typography>
 
       <Collapse in={open} timeout="auto" unmountOnExit>
         <Box id={panelId} sx={{ pt: 2.5 }}>
           {rest.map((t) => (
-            <Typography key={t} sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2.25 }}>
+            <Typography key={t} sx={{ color: 'text.secondary', mb: 2.25, maxWidth: textMax }}>
               {t}
             </Typography>
           ))}
+          {item.commentary && (
+            <Typography sx={{ color: green, mt: 1, maxWidth: textMax }}>{item.commentary}</Typography>
+          )}
         </Box>
       </Collapse>
 
-      {rest.length > 0 && (
-        <ButtonBase
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls={panelId}
-          sx={{
-            mt: 2.5,
-            color: greenSoft,
-            fontWeight: 800,
-            fontSize: '0.98rem',
-            gap: 0.5,
-            borderRadius: 2,
-            px: 0.5,
-            py: 0.5,
-          }}
-        >
-          {open ? news.readLess : news.readMore}
-          <ExpandMoreIcon
-            sx={{ fontSize: 20, transition: 'transform .25s', transform: open ? 'rotate(180deg)' : 'none' }}
-          />
-        </ButtonBase>
-      )}
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 3, mt: 2 }}>
+        {rest.length > 0 && (
+          <ButtonBase
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls={panelId}
+            sx={{ color: greenSoft, fontWeight: 600, gap: 0.5, minHeight: 44, px: 0.5, borderRadius: '6px' }}
+          >
+            {open ? news.readLess : news.readMore}
+            <ExpandMoreIcon
+              aria-hidden
+              sx={{ fontSize: 20, transition: 'transform .25s', transform: open ? 'rotate(180deg)' : 'none' }}
+            />
+          </ButtonBase>
+        )}
+        {item.sourceUrl && (
+          <Box
+            component="a"
+            href={item.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${news.sourceLabel} - ${item.title} (נפתח בחלון חדש)`}
+            sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, minHeight: 44, color: greenSoft, fontWeight: 600 }}
+          >
+            {news.sourceLabel}
+            <ArrowBackIcon sx={{ fontSize: 17 }} aria-hidden />
+          </Box>
+        )}
+      </Box>
     </Box>
   )
 }
@@ -91,19 +93,26 @@ function Case({ item, index }: { item: (typeof news.items)[number]; index: numbe
 export default function News() {
   return (
     <>
-      {/* no photo on this page — the rulings carry it */}
-      <PageHero image={courtroom} title={news.heroTitle} lead={news.heroLead} scrim />
+      <PageHero
+        image={courtroom}
+        title={news.heroTitle}
+        lead={[news.subtitle, ...news.heroLead]}
+        scrim
+      />
 
-      <Box sx={{ py: { xs: 5, md: 8 } }}>
+      <Box component="section" sx={{ py: sectionPy }}>
         <Container>
-          <Box sx={{ display: 'grid', gap: 2.5, maxWidth: 940, mx: 'auto' }}>
+          <Box sx={{ maxWidth: 940, mx: 'auto' }}>
             {news.items.map((item, i) => (
-              <Case key={item.kind} item={item} index={i} />
+              <Case key={item.title} item={item} index={i} />
             ))}
+
+            <Typography variant="body2" sx={{ color: 'text.secondary', mt: { xs: 4, md: 5 }, maxWidth: textMax }}>
+              {news.disclaimer}
+            </Typography>
           </Box>
         </Container>
       </Box>
-
     </>
   )
 }

@@ -4,22 +4,31 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { contact, cta } from '../content/site'
-import { green } from '../theme/theme'
+import { green, textMax } from '../theme/theme'
 
 // one height for every page but the home page, so the top of the screen
 // does not jump as you move between them
 export const HERO_XS = 400
-export const HERO_MD = 420
+export const HERO_MD = 440
 // the h1 starts this far down on every hero, so the title does not jump
 // vertically as you move from page to page
 export const HERO_PT_XS = 48
 export const HERO_PT_MD = 80
+
+/** the green wash a photographic hero carries behind its type.
+ *  Written mirrored on purpose: stylis-plugin-rtl flips every left/right in the
+ *  stylesheet, gradients included, so `to bottom right` reaches the browser as
+ *  `to bottom left` - i.e. cast from the top-right corner, where the Hebrew
+ *  title begins, and gone before the opposite corner. */
+export const cornerScrim =
+  'linear-gradient(to bottom right, rgba(14,59,50,0.86) 0%, rgba(14,59,50,0.66) 22%, rgba(14,59,50,0.34) 44%, rgba(14,59,50,0.10) 66%, rgba(14,59,50,0) 82%)'
 
 export default function PageHero({
   image,
   imagePosition = 'center',
   title,
   lead,
+  closing,
   height = HERO_MD,
   showCta = false,
   scrim = false,
@@ -28,10 +37,11 @@ export default function PageHero({
   imagePosition?: string
   title: string
   lead?: string | string[]
+  /** one emphasised line under the lead */
+  closing?: string
   height?: number
   showCta?: boolean
-  // for a photo that is bright where the type falls: lays brand green over
-  // the side the text starts on, so white stays readable on it
+  /** lay brand green over the corner the type starts in, for a bright photo */
   scrim?: boolean
 }) {
   return (
@@ -59,35 +69,23 @@ export default function PageHero({
           }}
         />
       )}
-      {image && scrim && (
-        <Box
-          aria-hidden
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            // the title begins at the top RIGHT, and the green is cast from
-            // that corner down to the bottom left. It is written here as its
-            // mirror image on purpose: stylis-plugin-rtl flips every left/right
-            // in the stylesheet, this gradient included, so `to bottom right`
-            // is what reaches the browser as `to bottom left`
-            background:
-              'linear-gradient(to bottom right, rgba(14,59,50,0.94) 0%, rgba(14,59,50,0.78) 22%, rgba(14,59,50,0.44) 45%, rgba(14,59,50,0.16) 66%, rgba(14,59,50,0) 85%)',
-          }}
-        />
-      )}
+      {image && scrim && <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: cornerScrim }} />}
       <Container sx={{ position: 'relative' }}>
         <Box
           sx={{
-            maxWidth: { xs: '100%', md: 560 },
+            maxWidth: { xs: '100%', md: 620 },
             pt: { xs: `${HERO_PT_XS}px`, md: `${HERO_PT_MD}px` },
-            pb: { xs: 4, md: 5 },
+            pb: { xs: 5, md: 7 },
           }}
         >
-          <Typography variant="h1" sx={{ whiteSpace: 'pre-line', mb: lead ? 2 : 0 }}>
+          <Typography variant="h1" sx={{ whiteSpace: 'pre-line', mb: lead ? 2.5 : 0 }}>
             {title}
           </Typography>
           {lead && (
-            <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.7, opacity: 0.92 }}>
+            <Typography
+              component="p"
+              sx={{ fontSize: { xs: '1.0625rem', md: '1.3125rem' }, lineHeight: 1.7, maxWidth: textMax, opacity: 0.94 }}
+            >
               {(Array.isArray(lead) ? lead : [lead]).map((line, j, all) => (
                 // each line is its own block, so it always starts on a new row
                 <Box
@@ -98,6 +96,19 @@ export default function PageHero({
                   {line}
                 </Box>
               ))}
+            </Typography>
+          )}
+          {closing && (
+            <Typography
+              sx={{
+                mt: { xs: 2, md: 2.5 },
+                fontSize: { xs: '1.0625rem', md: '1.25rem' },
+                fontWeight: 600,
+                lineHeight: 1.6,
+                maxWidth: textMax,
+              }}
+            >
+              {closing}
             </Typography>
           )}
           {showCta && (

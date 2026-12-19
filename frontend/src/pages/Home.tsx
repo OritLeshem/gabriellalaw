@@ -2,40 +2,45 @@ import { Link as RouterLink } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { home } from '../content/site'
-import { green, greenSoft, cream, lineC } from '../theme/theme'
-import boardroom from '../assets/hero-boardroom-v2.jpg'
-import gabi from '../assets/gabi.png'
+import { green, greenSoft, cream, sectionPy, textMax } from '../theme/theme'
+import ExperienceSection from '../components/ExperienceSection'
+import PracticePreview from '../components/PracticePreview'
+import MediaPreview from '../components/MediaPreview'
+import FaqSection from '../components/FaqSection'
+import CtaBand from '../components/CtaBand'
+import boardroom from '../assets/hero-boardroom-v2.webp'
+import gabi from '../assets/gabi.webp'
 
-// the home hero keeps its own constants rather than PageHero's HERO_XS /
-// HERO_MD, so it can be set apart from the inner pages whenever we want. It is
-// currently the same 420 as the About band: the photo is cropped to exactly
-// that height, so at this size it is painted pixel for pixel.
-const HOME_HERO_XS = 400
-const HOME_HERO_MD = 420
+// the home hero stands on its own and is taller than the inner pages' band:
+// it is the first thing on the site, so the photograph gets room. minHeight
+// only - the band grows if the type needs more.
+const HOME_HERO = { xs: 460, sm: 480, md: 520 }
 
 export default function Home() {
   return (
     <>
       {/* ---------------- hero ---------------- */}
       <Box
+        component="section"
         sx={{
           position: 'relative',
-          minHeight: { xs: HOME_HERO_XS, md: HOME_HERO_MD },
+          minHeight: HOME_HERO,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           textAlign: 'center',
           color: '#fff',
           overflow: 'hidden',
+          py: { xs: 7, md: 9 },
         }}
       >
         <Box
           aria-hidden
           sx={{
             // the wall above the windows is cropped out of the file itself, so
-            // the band simply shows the photo as it is - no zooming, nothing to
-            // clip away
+            // the band simply shows the photograph as it is
             position: 'absolute',
             inset: 0,
             backgroundImage: `url(${boardroom})`,
@@ -43,58 +48,81 @@ export default function Home() {
             backgroundPosition: 'center',
           }}
         />
-        {/* green scrim over the top and the middle only: a pool of brand green
-            behind the centred headline and a wash down from the top edge, both
-            gone by the lower third, so the lit tabletop keeps its own colour */}
+        {/* green wash over the top and the middle only, so white type reads
+            against the lit tabletop while the lower photograph keeps its colour */}
         <Box
           aria-hidden
           sx={{
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(10,44,37,0.55) 0%, rgba(10,44,37,0.26) 56%, rgba(10,44,37,0) 100%), ' +
-              'linear-gradient(to bottom, rgba(14,59,50,0.56) 0%, rgba(14,59,50,0.30) 46%, rgba(14,59,50,0.06) 78%, rgba(14,59,50,0) 100%)',
+              'radial-gradient(ellipse 85% 70% at 50% 46%, rgba(10,44,37,0.58) 0%, rgba(10,44,37,0.28) 56%, rgba(10,44,37,0) 100%), ' +
+              'linear-gradient(to bottom, rgba(14,59,50,0.58) 0%, rgba(14,59,50,0.32) 46%, rgba(14,59,50,0.06) 78%, rgba(14,59,50,0) 100%)',
           }}
         />
         <Container sx={{ position: 'relative' }}>
+          <Typography variant="h1" sx={{ whiteSpace: 'pre-line', maxWidth: 900, mx: 'auto' }}>
+            {home.heroTitle}
+          </Typography>
           <Typography
-            variant="h1"
+            component="p"
             sx={{
-              whiteSpace: 'pre-line',
-              textShadow: '0 3px 18px rgba(8,32,27,0.55), 0 1px 3px rgba(8,32,27,0.5)',
-              maxWidth: 880,
+              mt: { xs: 3, md: 3.5 },
+              maxWidth: textMax,
               mx: 'auto',
+              fontSize: { xs: '1.0625rem', md: '1.3125rem' },
+              lineHeight: 1.7,
             }}
           >
-            {home.heroTitle}
+            {home.heroCredential.map((line, j, all) => (
+              <Box
+                key={line}
+                component="span"
+                sx={{ display: 'block', mb: j < all.length - 1 ? { xs: 0.5, md: 0.75 } : 0 }}
+              >
+                {line}
+              </Box>
+            ))}
+          </Typography>
+          <Typography
+            sx={{
+              mt: { xs: 2, md: 2.5 },
+              maxWidth: textMax,
+              mx: 'auto',
+              fontSize: { xs: '1.0625rem', md: '1.25rem' },
+              fontWeight: 600,
+            }}
+          >
+            {home.heroClosing}
           </Typography>
         </Container>
       </Box>
 
-      {/* ---------------- intro ---------------- */}
-      <Box sx={{ bgcolor: cream, position: 'relative', overflow: 'hidden' }}>
-        <Container sx={{ position: 'relative' }}>
+      {/* ---------------- personal introduction ---------------- */}
+      <Box component="section" aria-labelledby="intro-title" sx={{ bgcolor: cream, overflow: 'hidden' }}>
+        <Container>
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1.62fr 1fr' },
-              gap: { xs: 1, md: 4 },
-              alignItems: 'stretch',
-              minHeight: { md: 400 },
+              gridTemplateColumns: { xs: '1fr', md: '1.5fr 1fr' },
+              gap: { xs: 2, md: 6 },
+              // the two columns are centred against each other: the text group
+              // sits level with the portrait rather than riding above it
+              alignItems: 'center',
             }}
           >
-            {/* ---- text: right column in RTL ---- */}
+            {/* ---- text: the right column in RTL ---- */}
             <Box
               sx={{
-                pt: { xs: 5, md: 6 },
-                pb: { xs: 2, md: 5 },
-                order: { xs: 1, md: 1 },
-                // sit the block in the middle of the band, as the design has it
+                // equal top and bottom, so 'centred' really is centred
+                pt: sectionPy,
+                pb: { xs: 2, md: 11 },
+                alignSelf: 'center',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                // the rule is inset top and bottom, as measured off the design
-                // (starts ~15% down, stops ~15% short of the bottom)
+                // the green brushstroke of the design: a rule inset top and
+                // bottom, on the inline-end (left) edge of the text column
                 position: 'relative',
                 '&::before': {
                   content: '""',
@@ -108,105 +136,65 @@ export default function Home() {
                 },
               }}
             >
-              <Box
-                sx={{
-                  // logical, so it is not flipped: inline-end is the LEFT side in RTL,
-                  // giving the gap from the vertical rule and keeping the text
-                  // flush right with the rule and the links below
-                  paddingInlineEnd: { md: 4.5 },
-                }}
-              >
-                <Typography variant="h2" sx={{ mb: 0.75 }}>
+              <Box sx={{ paddingInlineEnd: { md: 5 } }}>
+                <Typography id="intro-title" variant="h2" sx={{ color: green, mb: 1 }}>
                   {home.introName}
                 </Typography>
                 <Typography
                   sx={{
-                    letterSpacing: '0.34em',
+                    letterSpacing: '0.3em',
                     fontWeight: 600,
-                    color: green,
-                    fontSize: '0.95rem',
-                    mb: 3,
+                    color: greenSoft,
+                    fontSize: '1rem',
+                    mb: { xs: 3, md: 4 },
                   }}
                 >
                   {home.introRole}
                 </Typography>
-                {home.introBody.map((lines, i) => (
+                {home.introBody.map((p, i) => (
                   <Typography
-                    key={i}
+                    key={p}
                     sx={{
                       color: 'text.secondary',
-                      maxWidth: 700,
-                      mb: i < home.introBody.length - 1 ? { xs: 2.75, md: 3.25 } : 0,
+                      maxWidth: textMax,
+                      mb: i < home.introBody.length - 1 ? { xs: 2.5, md: 3 } : 0,
                     }}
                   >
-                    {lines.map((line) => (
-                      // each line is its own block, so it always starts on a new row,
-                      // with a gap under it so the two lines read as two separate lines
-                      <Box
-                        key={line}
-                        component="span"
-                        sx={{ display: 'block' }}
-                      >
-                        {line}
-                      </Box>
-                    ))}
+                    {p}
                   </Typography>
                 ))}
-              </Box>
 
-              <Box
-                sx={{
-                  mt: { xs: 3.5, md: 4.5 },
-                  pt: { xs: 2.5, md: 3 },
-                  // in RTL inline-end is the LEFT side - keeps the rule clear
-                  // of the vertical line instead of running into it
-                  marginInlineEnd: { md: 12 },
-                  borderTop: `1px solid ${lineC}`,
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: { xs: 1.25, md: 0 },
-                }}
-              >
-                {home.introLinks.map((l, i) => (
-                  <Box key={l} sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Typography
-                      component={RouterLink}
-                      to="/practice"
-                      sx={{
-                        fontWeight: 700,
-                        color: green,
-                        fontSize: { xs: '0.95rem', md: '1.02rem' },
-                        px: { md: 2.75 },
-                        '&:hover': { color: greenSoft },
-                      }}
-                    >
-                      {l}
-                    </Typography>
-                    {i < home.introLinks.length - 1 && (
-                      <Box
-                        sx={{
-                          display: { xs: 'none', md: 'block' },
-                          width: '2px',
-                          height: 22,
-                          bgcolor: greenSoft,
-                          opacity: 0.55,
-                        }}
-                      />
-                    )}
-                  </Box>
-                ))}
+                <Box
+                  component={RouterLink}
+                  to={home.introLink.to}
+                  sx={{
+                    mt: { xs: 3.5, md: 4.5 },
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 0.75,
+                    minHeight: 44,
+                    color: green,
+                    fontWeight: 600,
+                    '&:hover': { color: greenSoft },
+                  }}
+                >
+                  {home.introLink.label}
+                  <ArrowBackIcon sx={{ fontSize: 17 }} aria-hidden />
+                </Box>
               </Box>
             </Box>
 
-            {/* ---- portrait: left column, flush to the bottom edge ---- */}
+            {/* ---- portrait: the left column, standing on the band's foot ---- */}
             <Box
               sx={{
                 position: 'relative',
-                order: { xs: 2, md: 2 },
-                minHeight: { xs: 330, md: 440 },
+                minHeight: { xs: 320, md: 430 },
                 display: 'flex',
-                alignItems: 'flex-end',
+                // the text column is the taller of the two, so centring it does
+                // nothing on its own - it is the portrait that has to move.
+                // She now sits level with the middle of the text instead of
+                // standing on the foot of the band.
+                alignItems: { xs: 'flex-end', md: 'center' },
                 // in RTL flex-end resolves to the LEFT edge, where the design puts her
                 justifyContent: { xs: 'center', md: 'flex-end' },
               }}
@@ -215,21 +203,31 @@ export default function Home() {
                 component="img"
                 src={gabi}
                 alt="עו״ד גבריאלה ליברמן"
+                loading="lazy"
+                width={1100}
+                height={904}
                 sx={{
                   position: 'relative',
                   zIndex: 1,
                   display: 'block',
-                  width: { xs: 330, md: '132%' },
+                  width: { xs: 'min(300px, 100%)', md: '122%' },
+                  height: 'auto',
                   maxWidth: { md: 'none' },
                   // in RTL the page's left edge is inline-END
-                  marginInlineEnd: { md: '-34%' },
-                  marginBottom: { xs: '-10px', md: '-40px' },
+                  marginInlineEnd: { md: '-22%' },
+                  marginBottom: { xs: '-8px', md: 0 },
                 }}
               />
             </Box>
           </Box>
         </Container>
       </Box>
+
+      <ExperienceSection title={home.experienceTitle} />
+      <PracticePreview />
+      <MediaPreview />
+      <FaqSection title={home.faqTitle} />
+      <CtaBand text={home.closing.title} supporting={home.closing.body} />
     </>
   )
 }
