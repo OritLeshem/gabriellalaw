@@ -224,7 +224,7 @@ export default function Home() {
                 fetchPriority="high"
                 decoding="async"
                 width={900}
-                height={915}
+                height={900}
                 sx={{
                   display: 'block',
                   // a photograph carrying its own background, not a cut-out:
