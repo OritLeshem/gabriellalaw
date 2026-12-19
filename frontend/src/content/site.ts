@@ -373,8 +373,11 @@ export const help = {
 export const legal =
   "האמור באתר הוא מידע כללי בלבד ואינו מהווה ייעוץ משפטי או תחליף לו.";
 
-export const footerBlurb =
-  "ייעוץ, ליווי וייצוג משפטי לנפגעות ונפגעי עבירות מין ואלימות.";
+// one entry per line - each is its own block, so the break always holds
+export const footerBlurb = [
+  "ייעוץ, ליווי וייצוג משפטי",
+  "לנפגעות ונפגעי עבירות מין ואלימות",
+];
 
 // ---------------- פסיקה וידע משפטי ----------------
 export type NewsItem = {

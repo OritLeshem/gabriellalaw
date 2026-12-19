@@ -51,7 +51,14 @@ export default function Footer() {
               {contact.name}
             </Typography>
             <Typography sx={{ ...metaSx, mt: 0.5, mb: 2 }}>{contact.role}</Typography>
-            <Typography sx={{ ...metaSx, maxWidth: 360 }}>{footerBlurb}</Typography>
+            <Typography sx={{ ...metaSx, maxWidth: 360 }}>
+              {footerBlurb.map((line) => (
+                // each line is its own block, so it always starts on a new row
+                <Box key={line} component="span" sx={{ display: 'block' }}>
+                  {line}
+                </Box>
+              ))}
+            </Typography>
           </Box>
 
           {/* centre column: the same navigation array the header uses */}
