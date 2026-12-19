@@ -7,10 +7,11 @@ import { HERO_XS, HERO_MD, HERO_PT_XS, HERO_PT_MD } from '../components/PageHero
 import CtaBand from '../components/CtaBand'
 import atrium from '../assets/atrium-v2.jpg'
 import signing from '../assets/signing.jpg'
+import claim from '../assets/claim.jpg'
 import courthouse from '../assets/courthouse.webp'
 import gabi from '../assets/gabi.png'
 
-const imgs: Record<string, string> = { atrium, signing, courthouse }
+const imgs: Record<string, string> = { atrium, signing, courthouse, claim }
 
 export default function About() {
   return (
