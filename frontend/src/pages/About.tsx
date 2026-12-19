@@ -2,19 +2,15 @@ import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import { about } from '../content/site'
-import { green, cream, sectionPy, textMax } from '../theme/theme'
+import { green, cream, lineC, sectionPy, textMax } from '../theme/theme'
 import { HERO_XS, HERO_MD, HERO_PT_XS, HERO_PT_MD, cornerScrim } from '../components/PageHero'
 import CtaBand from '../components/CtaBand'
 import atrium from '../assets/atrium-v2.webp'
-import claim from '../assets/claim.webp'
-import courthouse from '../assets/courthouse.webp'
-
-const imgs: Record<string, string> = { claim, courthouse }
 
 export default function About() {
   return (
     <>
-      {/* hero: portrait over the courthouse atrium */}
+      {/* hero: the courthouse hall, type only */}
       <Box
         component="section"
         sx={{
@@ -75,51 +71,52 @@ export default function About() {
         </Container>
       </Box>
 
-      {/* alternating story blocks */}
+      {/* the biography, set in type alone: heading beside its text, a hairline
+          between the chapters. No photographs until there is a second genuine
+          photograph of Gabi to carry one. */}
       <Box component="section" sx={{ py: sectionPy }}>
         <Container>
-          {about.blocks.map((b, i) => (
-            <Box
-              key={b.title}
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-                gap: { xs: 3.5, md: 7 },
-                alignItems: 'center',
-                mb: { xs: 7, md: 11 },
-                '&:last-of-type': { mb: 0 },
-              }}
-            >
-              <Box sx={{ order: { xs: 2, md: i % 2 === 0 ? 2 : 1 } }}>
-                <Box
-                  component="img"
-                  src={imgs[b.image]}
-                  alt={b.alt}
-                  loading="lazy"
-                  width={800}
-                  height={600}
-                  sx={{
-                    width: '100%',
-                    height: 'auto',
-                    borderRadius: '6px',
-                    display: 'block',
-                    aspectRatio: '4 / 3',
-                    objectFit: 'cover',
-                  }}
-                />
-              </Box>
-              <Box sx={{ order: { xs: 1, md: i % 2 === 0 ? 1 : 2 } }}>
-                <Typography variant="h2" sx={{ color: green, mb: 3 }}>
+          <Box sx={{ maxWidth: 1000, mx: 'auto' }}>
+            {about.blocks.map((b, i) => (
+              <Box
+                key={b.title}
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', md: '1fr 1.9fr' },
+                  gap: { xs: 2.5, md: 7 },
+                  ...(i > 0 && {
+                    borderTop: `1px solid ${lineC}`,
+                    pt: { xs: 6, md: 9 },
+                    mt: { xs: 6, md: 9 },
+                  }),
+                }}
+              >
+                <Typography variant="h2" sx={{ color: green }}>
                   {b.title}
                 </Typography>
-                {b.paras.map((p) => (
-                  <Typography key={p} sx={{ color: 'text.secondary', mb: 2.5, maxWidth: textMax }}>
-                    {p}
-                  </Typography>
-                ))}
+                <Box>
+                  {b.paras.map((p, j) => (
+                    <Typography
+                      key={p}
+                      sx={{
+                        color: 'text.secondary',
+                        maxWidth: textMax,
+                        mb: j < b.paras.length - 1 ? 2.5 : 0,
+                        // the opening paragraph carries the chapter
+                        ...(j === 0 && {
+                          color: green,
+                          fontSize: { xs: '1.125rem', md: '1.3125rem' },
+                          lineHeight: 1.7,
+                        }),
+                      }}
+                    >
+                      {p}
+                    </Typography>
+                  ))}
+                </Box>
               </Box>
-            </Box>
-          ))}
+            ))}
+          </Box>
         </Container>
       </Box>
 

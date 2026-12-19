@@ -3,10 +3,9 @@ import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import { lectures, contact } from '../content/site'
-import { green, cream, greenSoft, lineC, sectionPy, textMax } from '../theme/theme'
+import { green, cream, greenSoft, lineC, fonts, sectionPy, textMax } from '../theme/theme'
 import PageHero from '../components/PageHero'
 import lectureHall from '../assets/lecture-hall.jpg'
-import party from '../assets/party.jpg'
 
 export default function Lectures() {
   return (
@@ -19,53 +18,64 @@ export default function Lectures() {
         scrim
       />
 
-      {/* ---- the lecture itself: photograph beside the description ---- */}
+      {/* ---- the lecture itself: the title carries it, set as display type ---- */}
       <Box component="section" aria-labelledby="featured-title" sx={{ bgcolor: cream, py: sectionPy }}>
         <Container>
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: { xs: 3.5, md: 7 },
-              alignItems: 'center',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1.4fr' },
+              gap: { xs: 4, md: 8 },
+              alignItems: 'start',
             }}
           >
             <Box>
-              <Typography id="featured-title" variant="h2" sx={{ color: green, mb: 1.5 }}>
+              <Typography
+                id="featured-title"
+                variant="h2"
+                sx={{
+                  color: green,
+                  fontFamily: fonts.serif,
+                  fontWeight: 700,
+                  fontSize: 'clamp(3.25rem, 9vw, 5.5rem)',
+                  lineHeight: 1,
+                  mb: { xs: 2.5, md: 3 },
+                }}
+              >
                 {lectures.featured.title}
               </Typography>
+              <Box aria-hidden sx={{ width: 72, height: '2px', bgcolor: greenSoft, opacity: 0.5, mb: { xs: 2.5, md: 3 } }} />
               <Typography
                 sx={{
                   color: greenSoft,
                   fontSize: { xs: '1.0625rem', md: '1.25rem' },
                   fontWeight: 600,
-                  mb: { xs: 3, md: 3.5 },
+                  maxWidth: 340,
                 }}
               >
                 {lectures.featured.subtitle}
               </Typography>
-              {lectures.featured.paras.map((p) => (
-                <Typography key={p} sx={{ color: 'text.secondary', mb: 2.5, maxWidth: textMax }}>
+            </Box>
+            <Box>
+              {lectures.featured.paras.map((p, i) => (
+                <Typography
+                  key={p}
+                  sx={{
+                    color: 'text.secondary',
+                    maxWidth: textMax,
+                    mb: i < lectures.featured.paras.length - 1 ? 2.5 : 0,
+                    // the opening lines are the hook of the talk
+                    ...(i === 0 && {
+                      color: green,
+                      fontSize: { xs: '1.125rem', md: '1.3125rem' },
+                      lineHeight: 1.7,
+                    }),
+                  }}
+                >
                   {p}
                 </Typography>
               ))}
             </Box>
-            <Box
-              component="img"
-              src={party}
-              alt={lectures.featured.imageAlt}
-              loading="lazy"
-              width={1200}
-              height={800}
-              sx={{
-                width: '100%',
-                height: 'auto',
-                aspectRatio: '3 / 2',
-                objectFit: 'cover',
-                borderRadius: '6px',
-                display: 'block',
-              }}
-            />
           </Box>
         </Container>
       </Box>

@@ -31,9 +31,16 @@ export default function MediaPreview() {
                 alignItems: 'baseline',
               }}
             >
-              <Typography sx={{ color: greenSoft, fontWeight: 600, letterSpacing: '0.08em' }}>
-                {p.outlet}
-              </Typography>
+              <Box>
+                <Typography sx={{ color: greenSoft, fontWeight: 600, letterSpacing: '0.08em' }}>
+                  {p.outlet}
+                </Typography>
+                {p.date && (
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+                    {p.date}
+                  </Typography>
+                )}
+              </Box>
               <Box>
                 <Typography variant="h3" component="h3" sx={{ color: green, fontSize: { xs: '1.25rem', md: '1.4rem' }, mb: 1.25 }}>
                   {p.title}

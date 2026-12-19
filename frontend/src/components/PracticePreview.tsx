@@ -4,84 +4,96 @@ import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { home } from '../content/site'
-import { green, greenSoft, lineC, sectionPy, textMax } from '../theme/theme'
-import signing from '../assets/signing.webp'
-import courthouse from '../assets/courthouse.webp'
-import claim from '../assets/claim.webp'
+import { green, greenSoft, cream, fonts, sectionPy, textMax } from '../theme/theme'
 
-const imgs: Record<string, string> = { signing, courthouse, claim }
-
-/** three editorial cards that open the matching panel on /practice */
+/** the three practice areas, set in type alone: an understated serif numeral,
+ *  the heading and the link. No photographs - the images used here were already
+ *  working elsewhere on the site, and repeating them made the page look stock. */
 export default function PracticePreview() {
   const { title, lead, items, linkLabel } = home.practicePreview
   return (
-    <Box component="section" aria-labelledby="practice-preview-title" sx={{ py: sectionPy }}>
+    <Box
+      component="section"
+      aria-labelledby="practice-preview-title"
+      sx={{ bgcolor: cream, py: sectionPy }}
+    >
       <Container>
         <Typography id="practice-preview-title" variant="h2" sx={{ color: green, mb: 2.5 }}>
           {title}
         </Typography>
-        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 4, md: 6 } }}>{lead}</Typography>
+        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 5, md: 9 } }}>
+          {lead}
+        </Typography>
 
         <Box
+          component="ol"
           sx={{
+            listStyle: 'none',
+            m: 0,
+            p: 0,
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-            gap: { xs: 4, md: 4.5 },
+            // the whitespace is the design here: nothing else separates the columns
+            columnGap: { md: 8 },
+            rowGap: { xs: 6, md: 0 },
           }}
         >
-          {items.map((it) => (
-            <Box
-              key={it.title}
-              component={RouterLink}
-              to={it.to}
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                color: 'inherit',
-                borderBottom: `1px solid ${lineC}`,
-                pb: 3,
-                transition: 'opacity .25s',
-                '&:hover img': { opacity: 0.92 },
-                '&:hover .preview-link': { color: green },
-              }}
-            >
+          {items.map((it, i) => (
+            <Box component="li" key={it.title}>
               <Box
-                component="img"
-                src={imgs[it.image]}
-                alt={it.alt}
-                loading="lazy"
-                width={600}
-                height={400}
+                component={RouterLink}
+                to={it.to}
                 sx={{
-                  width: '100%',
-                  height: 'auto',
-                  aspectRatio: '3 / 2',
-                  objectFit: 'cover',
-                  borderRadius: '6px',
-                  display: 'block',
-                  mb: 2.5,
-                  transition: 'opacity .25s',
-                }}
-              />
-              <Typography variant="h3" component="h3" sx={{ color: green, mb: 1.5, fontSize: { xs: '1.3rem', md: '1.5rem' } }}>
-                {it.title}
-              </Typography>
-              <Typography sx={{ color: 'text.secondary', mb: 2.5 }}>{it.body}</Typography>
-              {/* pushed to the foot so the links line up across the three cards */}
-              <Box
-                className="preview-link"
-                sx={{
-                  mt: 'auto',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 0.75,
-                  color: greenSoft,
-                  fontWeight: 600,
-                  transition: 'color .25s',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%',
+                  color: 'inherit',
+                  '&:hover .preview-link': { color: green },
+                  '&:hover .preview-numeral': { opacity: 0.85 },
                 }}
               >
-                {linkLabel}
-                <ArrowBackIcon sx={{ fontSize: 17 }} aria-hidden />
+                <Box
+                  className="preview-numeral"
+                  aria-hidden
+                  sx={{
+                    fontFamily: fonts.serif,
+                    fontWeight: 400,
+                    fontSize: 'clamp(2.5rem, 4.4vw, 3.5rem)',
+                    lineHeight: 1,
+                    color: greenSoft,
+                    opacity: 0.55,
+                    fontVariantNumeric: 'tabular-nums',
+                    mb: { xs: 2, md: 2.5 },
+                    transition: 'opacity .25s',
+                  }}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </Box>
+                <Typography
+                  variant="h3"
+                  component="h3"
+                  sx={{ color: green, mb: 1.75, fontSize: { xs: '1.3rem', md: '1.5rem' } }}
+                >
+                  {it.title}
+                </Typography>
+                <Typography sx={{ color: 'text.secondary', mb: 3 }}>{it.body}</Typography>
+                {/* pushed to the foot so the three links sit on one line */}
+                <Box
+                  className="preview-link"
+                  sx={{
+                    mt: 'auto',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 0.75,
+                    minHeight: 44,
+                    color: greenSoft,
+                    fontWeight: 600,
+                    transition: 'color .25s',
+                  }}
+                >
+                  {linkLabel}
+                  <ArrowBackIcon sx={{ fontSize: 17 }} aria-hidden />
+                </Box>
               </Box>
             </Box>
           ))}

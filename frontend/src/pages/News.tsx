@@ -96,7 +96,7 @@ export default function News() {
       <PageHero
         image={courtroom}
         title={news.heroTitle}
-        lead={[news.subtitle, ...news.heroLead]}
+        lead={news.heroLead}
         scrim
       />
 

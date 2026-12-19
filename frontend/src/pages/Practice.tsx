@@ -8,7 +8,7 @@ import { green, sectionPy, textMax } from '../theme/theme'
 import PageHero from '../components/PageHero'
 import AccordionItem from '../components/AccordionItem'
 import CtaBand from '../components/CtaBand'
-import signing from '../assets/signing.webp'
+import claim from '../assets/claim.webp'
 
 export default function Practice() {
   const { hash } = useLocation()
@@ -40,7 +40,7 @@ export default function Practice() {
 
   return (
     <>
-      <PageHero image={signing} title={practice.heroTitle} lead={practice.heroLead} scrim />
+      <PageHero image={claim} title={practice.heroTitle} lead={practice.heroLead} scrim />
 
       {/* what to do now */}
       <Box component="section" aria-labelledby="practice-intro-title" sx={{ pt: sectionPy, pb: { xs: 2, md: 3 } }}>

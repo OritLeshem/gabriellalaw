@@ -12,11 +12,29 @@ import Press from './pages/Press'
 import News from './pages/News'
 import Accessibility from './pages/Accessibility'
 import Privacy from './pages/Privacy'
+import NotFound from './pages/NotFound'
 
 /** set a <meta> or <link> that index.html already carries, by attribute */
 function setMeta(selector: string, attr: 'content' | 'href', value: string) {
   const el = document.head.querySelector(selector)
   if (el) el.setAttribute(attr, value)
+}
+
+/** add or drop the robots meta; the document carries none by default */
+function setRobots(value: string | null) {
+  const existing = document.head.querySelector('meta[name="robots"]')
+  if (value === null) {
+    existing?.remove()
+    return
+  }
+  if (existing) {
+    existing.setAttribute('content', value)
+    return
+  }
+  const el = document.createElement('meta')
+  el.setAttribute('name', 'robots')
+  el.setAttribute('content', value)
+  document.head.appendChild(el)
 }
 
 function RouteEffects() {
@@ -29,7 +47,9 @@ function RouteEffects() {
   }, [pathname, hash])
 
   useEffect(() => {
-    const seo = pageSeo[pathname] ?? pageSeo['/']
+    // every real page has an entry, so a miss here is the 404 route
+    const known = pathname in pageSeo
+    const seo = known ? pageSeo[pathname] : pageSeo['*']
     const url = `${siteMeta.origin}${pathname === '/' ? '/' : pathname}`
     document.title = seo.title
     setMeta('meta[name="description"]', 'content', seo.description)
@@ -37,6 +57,8 @@ function RouteEffects() {
     setMeta('meta[property="og:title"]', 'content', seo.title)
     setMeta('meta[property="og:description"]', 'content', seo.description)
     setMeta('meta[property="og:url"]', 'content', url)
+    // an address that is not a page should not be indexed
+    setRobots(known ? null : 'noindex, follow')
   }, [pathname])
 
   return null
@@ -62,7 +84,7 @@ export default function App() {
             <Route path="/news" element={<News />} />
             <Route path="/accessibility" element={<Accessibility />} />
             <Route path="/privacy" element={<Privacy />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Box>
         <Footer />
