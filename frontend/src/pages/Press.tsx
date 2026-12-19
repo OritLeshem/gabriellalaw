@@ -45,8 +45,8 @@ function Masthead({ item, size }: { item: PressItem; size: 'lead' | 'rest' }) {
   )
 }
 
-/** the original headline, as the publication ran it. Set apart by a rule and
- *  the serif face rather than quotation marks - the headlines carry their own. */
+/** the original headline, as the publication ran it. The serif face sets it
+ *  apart - the headlines carry their own quotation marks. */
 function Headline({ text }: { text: string }) {
   return (
     <Typography
@@ -57,8 +57,6 @@ function Headline({ text }: { text: string }) {
         lineHeight: 1.6,
         maxWidth: textMax,
         mb: 2.25,
-        borderInlineStart: `2px solid ${lineC}`,
-        paddingInlineStart: { xs: 2, md: 2.5 },
       }}
     >
       {text}
