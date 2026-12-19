@@ -37,7 +37,7 @@ export const cornerScrimStrong =
 
 export default function PageHero({
   image,
-  imagePosition = 'center',
+  imageY = 'center',
   title,
   lead,
   closing,
@@ -46,7 +46,13 @@ export default function PageHero({
   scrim = false,
 }: {
   image?: string
-  imagePosition?: string
+  /** where the photograph is framed vertically: 'center', or a percentage
+   *  such as '10%' for nearer the top. Horizontal is always centred.
+   *  Note it is set as background-position-Y rather than the shorthand: the
+   *  RTL plugin mirrors a percentage in `background-position`, so a
+   *  shorthand '8%' came out of the browser as 92% and showed the far
+   *  end of the photograph instead of the near one. */
+  imageY?: string
   title: string
   lead?: string | string[]
   /** one emphasised line under the lead */
@@ -79,7 +85,8 @@ export default function PageHero({
             inset: 0,
             backgroundImage: `url(${image})`,
             backgroundSize: 'cover',
-            backgroundPosition: imagePosition,
+            backgroundPositionX: 'center',
+            backgroundPositionY: imageY,
           }}
         />
       )}

@@ -5,17 +5,23 @@ import Typography from '@mui/material/Typography'
 import { lectures, contact } from '../content/site'
 import { green, cream, greenSoft, lineC, fonts, sectionPy, textMax, bannerBg, bannerText } from '../theme/theme'
 import PageHero from '../components/PageHero'
-import lectureHall from '../assets/lecture-hall.jpg'
+import lectureHall from '../assets/gabi-lecture.webp'
 
 export default function Lectures() {
   return (
     <>
       <PageHero
         image={lectureHall}
-        imagePosition="center 85%"
+        /* the photograph is nearly square while the hero band is wide, so the
+           band's height is what decides how much of it survives the crop: at
+           440px only a third showed. 680px shows about three fifths, which is
+           what it takes to hold her and the audience in the same frame, and
+           5% keeps the top of that slice on her rather than above her. */
+        height={780}
+        imageY="2%"
         title={lectures.heroTitle}
         lead={lectures.heroLead}
-        scrim
+        scrim="strong"
       />
 
       {/* ---- the lecture itself: the title carries it, set as display type ---- */}

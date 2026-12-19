@@ -10,7 +10,7 @@ import MediaPreview from '../components/MediaPreview'
 import FaqSection from '../components/FaqSection'
 import CtaBand from '../components/CtaBand'
 import boardroom from '../assets/hero-boardroom-v2.webp'
-import gabi from '../assets/gabi.webp'
+import gabi from '../assets/gabi-portrait.webp'
 
 // the home hero stands on its own and is taller than the inner pages' band:
 // it is the first thing on the site, so the photograph gets room. minHeight
@@ -217,10 +217,14 @@ export default function Home() {
               <Box
                 component="img"
                 src={gabi}
-                alt="עו״ד גבריאלה ליברמן"
-                loading="lazy"
-                width={819}
-                height={1024}
+                alt="עו״ד גבריאלה ליברמן בגלימת עורכי דין בבית המשפט"
+                /* the portrait is the page's main photograph, so it is fetched
+                   with the first paint rather than waiting for a scroll */
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width={900}
+                height={915}
                 sx={{
                   display: 'block',
                   // a photograph carrying its own background, not a cut-out:

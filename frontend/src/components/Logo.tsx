@@ -12,7 +12,7 @@ export default function Logo() {
       component="img"
       src={logo}
       alt={`${contact.name}, ${contact.role}`}
-      width={250}
+      width={163}
       height={50}
       /* flexShrink:0 - without it the header's flex row squashes the artwork
        * horizontally instead of leaving it alone. The width is set rather
@@ -20,11 +20,16 @@ export default function Logo() {
        * phone the logo, the phone number and the menu button have to share
        * one line, and a fixed 180px logo cannot leave room for them.
        * Height follows from the 5:1 artwork, so desktop is unchanged at 48px. */
+      /* sized by height, not width: the height is what the eye reads as the
+       * logo's size, and setting it this way keeps the lockup the same size
+       * on screen whatever the artwork's proportions are. It scales with the
+       * viewport so the logo, the phone number and the menu button still
+       * share one line on a 320px phone. */
       sx={{
         display: 'block',
         flexShrink: 0,
-        width: { xs: 'clamp(115px, 36vw, 180px)', md: 240 },
-        height: 'auto',
+        height: { xs: 'clamp(23px, 7.2vw, 36px)', md: 48 },
+        width: 'auto',
       }}
     />
   )

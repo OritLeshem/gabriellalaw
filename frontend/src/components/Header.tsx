@@ -37,17 +37,7 @@ function PhonePill({ compact, sx }: { compact?: boolean; sx?: SxProps<Theme> }) 
         ...sx,
       }}
     >
-      {/* the icon is the first thing to go on a narrow phone: below 400px
-          the logo, the number and the menu button need every pixel to stay
-          on one line, and the number reads as a number without it */}
-      <PhoneIcon
-        sx={{
-          fontSize: { xs: 13, md: 16 },
-          display: 'none',
-          '@media (min-width:400px)': { display: 'inline-block' },
-        }}
-        aria-hidden
-      />
+      <PhoneIcon sx={{ fontSize: { xs: 13, md: 16 } }} aria-hidden />
       {/* latin digits inside Hebrew text: isolate so they cannot be reordered */}
       <Box component="span" dir="ltr" sx={{ unicodeBidi: 'isolate' }}>
         {contact.phoneDisplay}

@@ -146,7 +146,9 @@ export default function News() {
     <>
       <PageHero
         image={courtroom}
-        imagePosition="center 20%"
+        /* 80% is what this hero has always rendered: the written 20% was
+           being mirrored by the RTL plugin. Kept as-is, now stated plainly. */
+        imageY="80%"
         title={news.heroTitle}
         lead={news.heroLead}
         scrim="full"
