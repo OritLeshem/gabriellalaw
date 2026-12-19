@@ -15,7 +15,7 @@ export default function Lectures() {
         /* this photograph is already a wide 2:1 crop holding both the speaker
            and the audience, so the band keeps the standard height the other
            heroes use. 15% puts the crop just below the top of the frame. */
-        imageY="15%"
+        imageY="45%"
         title={lectures.heroTitle}
         lead={lectures.heroLead}
         scrim="full"
