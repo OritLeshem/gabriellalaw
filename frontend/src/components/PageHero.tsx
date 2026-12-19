@@ -46,8 +46,10 @@ export default function PageHero({
   closing?: string
   height?: number
   showCta?: boolean
-  /** lay brand green over the corner the type starts in, for a bright photo */
-  scrim?: boolean
+  /** lay brand green over the corner the type starts in, for a bright photo.
+   *  'strong' carries it further and heavier, for a photograph bright enough
+   *  to swallow the standard wash. */
+  scrim?: boolean | 'strong'
 }) {
   return (
     <Box
@@ -74,7 +76,16 @@ export default function PageHero({
           }}
         />
       )}
-      {image && scrim && <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: cornerScrim }} />}
+      {image && scrim && (
+        <Box
+          aria-hidden
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: scrim === 'strong' ? cornerScrimStrong : cornerScrim,
+          }}
+        />
+      )}
       <Container sx={{ position: 'relative' }}>
         <Box
           sx={{

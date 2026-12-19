@@ -144,11 +144,23 @@ export default function News() {
 
   return (
     <>
-      <PageHero image={courtroom} title={news.heroTitle} lead={news.heroLead} scrim />
+      <PageHero
+        image={courtroom}
+        imagePosition="center 20%"
+        title={news.heroTitle}
+        lead={news.heroLead}
+        scrim="strong"
+      />
 
       <Box component="section" sx={{ py: sectionPy }}>
         <Container>
           <Box sx={{ maxWidth: 940, mx: 'auto' }}>
+            <Typography
+              sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 4, md: 5 }, fontSize: { xs: '1.0625rem', md: '1.1875rem' } }}
+            >
+              {news.intro}
+            </Typography>
+
             <Box
               role="group"
               aria-label={news.filterLegend}
