@@ -25,7 +25,7 @@ export default function Lectures() {
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', md: '1fr 1.4fr' },
-              gap: { xs: 4, md: 8 },
+              gap: { xs: 4, md: 7 },
               alignItems: 'start',
             }}
           >
@@ -63,7 +63,7 @@ export default function Lectures() {
                   sx={{
                     color: 'text.secondary',
                     maxWidth: textMax,
-                    mb: i < lectures.featured.paras.length - 1 ? 2.5 : 0,
+                    mb: i < lectures.featured.paras.length - 1 ? { xs: 2, md: 2.5 } : 0,
                     // the opening lines are the hook of the talk
                     ...(i === 0 && {
                       color: green,
@@ -92,7 +92,7 @@ export default function Lectures() {
           >
             {lectures.cards.map((c) => (
               <Box key={c.title}>
-                <Typography variant="h3" component="h2" sx={{ color: green, mb: 2 }}>
+                <Typography variant="h3" component="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
                   {c.title}
                 </Typography>
                 <Typography sx={{ color: 'text.secondary', maxWidth: textMax }}>{c.body}</Typography>
@@ -139,11 +139,11 @@ export default function Lectures() {
       <Box component="section" aria-labelledby="credentials-title" sx={{ py: sectionPy }}>
         <Container>
           <Box sx={{ maxWidth: 900, mx: 'auto' }}>
-            <Typography id="credentials-title" variant="h2" sx={{ color: green, mb: 3 }}>
+            <Typography id="credentials-title" variant="h2" sx={{ color: green, mb: { xs: 3.5, md: 5 } }}>
               {lectures.credentials.title}
             </Typography>
             {lectures.credentials.paras.map((p) => (
-              <Typography key={p} sx={{ color: 'text.secondary', mb: 2.5, maxWidth: textMax }}>
+              <Typography key={p} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax }}>
                 {p}
               </Typography>
             ))}
@@ -154,7 +154,7 @@ export default function Lectures() {
       {/* ---- practical information, and the booking call ---- */}
       <Box component="section" aria-labelledby="practical-title" sx={{ bgcolor: green, color: '#fff', py: sectionPy }}>
         <Container>
-          <Typography id="practical-title" variant="h2" sx={{ mb: { xs: 4, md: 6 } }}>
+          <Typography id="practical-title" variant="h2" sx={{ mb: { xs: 3.5, md: 5 } }}>
             {lectures.practical.title}
           </Typography>
           <Box
@@ -163,7 +163,7 @@ export default function Lectures() {
               m: 0,
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-              gap: { xs: 3.5, md: 6 },
+              gap: { xs: 4, md: 7 },
             }}
           >
             {lectures.practical.items.map((it) => (

@@ -56,7 +56,7 @@ function Headline({ text }: { text: string }) {
         fontSize: { xs: '1.0625rem', md: '1.1875rem' },
         lineHeight: 1.6,
         maxWidth: textMax,
-        mb: 2.25,
+        mb: { xs: 2, md: 2.5 },
       }}
     >
       {text}
@@ -103,7 +103,7 @@ export default function Press() {
               <Typography
                 variant="h2"
                 component="h2"
-                sx={{ color: green, mb: 2, fontSize: { xs: '1.75rem', md: '2.375rem' } }}
+                sx={{ color: green, mb: { xs: 2, md: 2.5 }, fontSize: { xs: '1.75rem', md: '2.375rem' } }}
               >
                 {lead.title}
               </Typography>
@@ -112,7 +112,7 @@ export default function Press() {
                 sx={{
                   color: 'text.secondary',
                   maxWidth: textMax,
-                  mb: 3,
+                  mb: { xs: 2, md: 2.5 },
                   fontSize: { xs: '1.0625rem', md: '1.1875rem' },
                 }}
               >
@@ -136,11 +136,11 @@ export default function Press() {
                   }}
                 >
                   <Masthead item={p} size="rest" />
-                  <Typography variant="h3" component="h2" sx={{ color: green, mb: 1.5, fontSize: { xs: '1.3rem', md: '1.5rem' } }}>
+                  <Typography variant="h3" component="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 }, fontSize: { xs: '1.3rem', md: '1.5rem' } }}>
                     {p.title}
                   </Typography>
                   {p.headline && <Headline text={p.headline} />}
-                  <Typography sx={{ color: 'text.secondary', mb: 2.25, maxWidth: textMax }}>{p.body}</Typography>
+                  <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax }}>{p.body}</Typography>
                   <SourceLink item={p} />
                 </Box>
               ))}

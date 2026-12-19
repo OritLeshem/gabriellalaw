@@ -3,7 +3,7 @@ import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import { about } from '../content/site'
 import { green, cream, lineC, sectionPy, textMax } from '../theme/theme'
-import { HERO_XS, HERO_MD, HERO_PT_XS, HERO_PT_MD, cornerScrim } from '../components/PageHero'
+import { HERO_XS, HERO_MD, HERO_PT_XS, HERO_PT_MD, cornerScrimStrong } from '../components/PageHero'
 import CtaBand from '../components/CtaBand'
 import atrium from '../assets/atrium-v2.webp'
 
@@ -35,7 +35,7 @@ export default function About() {
             backgroundPosition: 'center 55%',
           }}
         />
-        <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: cornerScrim }} />
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: cornerScrimStrong }} />
         <Container sx={{ position: 'relative' }}>
           <Box
             sx={{
@@ -44,7 +44,7 @@ export default function About() {
               maxWidth: 820,
             }}
           >
-            <Typography variant="h1" sx={{ mb: 2.5, whiteSpace: 'pre-line' }}>
+            <Typography variant="h1" sx={{ mb: { xs: 2, md: 2.5 }, whiteSpace: 'pre-line' }}>
               {about.heroTitle}
             </Typography>
             <Typography
@@ -83,7 +83,7 @@ export default function About() {
                 sx={{
                   display: 'grid',
                   gridTemplateColumns: { xs: '1fr', md: '1fr 1.9fr' },
-                  gap: { xs: 2.5, md: 7 },
+                  gap: { xs: 3.5, md: 7 },
                   ...(i > 0 && {
                     borderTop: `1px solid ${lineC}`,
                     pt: { xs: 6, md: 9 },
@@ -101,7 +101,7 @@ export default function About() {
                       sx={{
                         color: 'text.secondary',
                         maxWidth: textMax,
-                        mb: j < b.paras.length - 1 ? 2.5 : 0,
+                        mb: j < b.paras.length - 1 ? { xs: 2, md: 2.5 } : 0,
                         // the opening paragraph carries the chapter
                         ...(j === 0 && {
                           color: green,
@@ -123,7 +123,7 @@ export default function About() {
       {/* how I work: three plain columns, no cards and no icons */}
       <Box component="section" aria-labelledby="method-title" sx={{ bgcolor: cream, py: sectionPy }}>
         <Container>
-          <Typography id="method-title" variant="h2" sx={{ color: green, mb: { xs: 4, md: 6 } }}>
+          <Typography id="method-title" variant="h2" sx={{ color: green, mb: { xs: 3.5, md: 5 } }}>
             {about.method.title}
           </Typography>
           <Box
@@ -135,7 +135,7 @@ export default function About() {
           >
             {about.method.items.map((m) => (
               <Box key={m.title}>
-                <Typography variant="h3" component="h3" sx={{ color: green, mb: 1.5 }}>
+                <Typography variant="h3" component="h3" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
                   {m.title}
                 </Typography>
                 <Typography sx={{ color: 'text.secondary' }}>{m.body}</Typography>

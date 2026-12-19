@@ -23,6 +23,11 @@ export const HERO_PT_MD = 80
 export const cornerScrim =
   'linear-gradient(to bottom right, rgba(14,59,50,0.86) 0%, rgba(14,59,50,0.66) 22%, rgba(14,59,50,0.34) 44%, rgba(14,59,50,0.10) 66%, rgba(14,59,50,0) 82%)'
 
+/** the same wash, carried further and heavier, for a hero whose photograph is
+ *  bright enough to swallow the standard one - the sunlit atrium on /about. */
+export const cornerScrimStrong =
+  'linear-gradient(to bottom right, rgba(14,59,50,0.93) 0%, rgba(14,59,50,0.82) 24%, rgba(14,59,50,0.62) 44%, rgba(14,59,50,0.38) 64%, rgba(14,59,50,0.14) 84%, rgba(14,59,50,0) 100%)'
+
 export default function PageHero({
   image,
   imagePosition = 'center',
@@ -78,7 +83,7 @@ export default function PageHero({
             pb: { xs: 5, md: 7 },
           }}
         >
-          <Typography variant="h1" sx={{ whiteSpace: 'pre-line', mb: lead ? 2.5 : 0 }}>
+          <Typography variant="h1" sx={{ whiteSpace: 'pre-line', mb: lead ? { xs: 2, md: 2.5 } : 0 }}>
             {title}
           </Typography>
           {lead && (

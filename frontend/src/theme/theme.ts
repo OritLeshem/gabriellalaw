@@ -1,17 +1,23 @@
 import { createTheme } from '@mui/material/styles'
 
-// ---- palette taken from the approved design ----
-export const green = '#0E3B32' // deep forest green: nav, hero panels, bands
+// ---- palette ----
+export const green = '#0E3B32' // deep forest green: headings, nav, footer, bands
 export const greenDeep = '#0A2C25'
 export const greenMid = '#1C5A4B'
-export const greenSoft = '#276A57' // secondary text / links on cream
-export const mint = '#A9E8C1' // CTA buttons
-export const mintDark = '#8FD9AC'
-export const cream = '#F4DEC6' // page background - the beige sampled from the design
-export const card = '#FDF4E7' // card surface - a shade lighter than the beige
-export const gold = '#C9A227'
-export const lineC = 'rgba(14,59,50,0.14)'
-export const lineLight = 'rgba(250,241,230,0.22)'
+export const greenSoft = '#276A57' // links and eyebrows on light backgrounds
+
+export const cream = '#F8F4ED' // page background
+export const card = '#FFFCF7' // card surface, a shade lighter than the page
+
+export const mint = '#B8DDCC' // interactive: buttons, footer links
+export const mintDark = '#A2CFBA' // the same, hovered
+
+export const gold = '#B49A6A' // existing decorative accents only
+/** running paragraphs on light backgrounds */
+export const bodyText = '#263B35'
+
+export const lineC = 'rgba(14,59,50,0.12)'
+export const lineLight = 'rgba(255,255,255,0.20)'
 
 const sans = ['Heebo', '"Helvetica Neue"', 'Arial', 'sans-serif'].join(',')
 const serif = ['"Frank Ruhl Libre"', 'Georgia', '"Times New Roman"', 'serif'].join(',')
@@ -28,7 +34,7 @@ const fluid = (min: number, vw: number, max: number) =>
 /** section rhythm: 48 / 64 / 88px, the spec's vertical padding */
 export const sectionPy = { xs: 6, sm: 8, md: 11 }
 /** comfortable Hebrew measure for running text */
-export const textMax = 760
+export const textMax = 720
 
 const theme = createTheme({
   direction: 'rtl',
@@ -37,21 +43,23 @@ const theme = createTheme({
     primary: { main: green, dark: greenDeep, light: greenMid, contrastText: '#fff' },
     secondary: { main: mint, dark: mintDark, contrastText: green },
     background: { default: cream, paper: card },
-    text: { primary: green, secondary: 'rgba(14,59,50,0.72)' },
+    // every running paragraph asks for text.secondary, so bodyText reaches
+    // them all from here
+    text: { primary: green, secondary: bodyText },
     divider: lineC,
   },
   typography: {
     fontFamily: sans,
-    // 36 -> 60, 30 -> 42, 23 -> 28, body 17 -> 19, secondary 15 -> 16
+    // mobile -> desktop: h1 36/60, h2 30/40, h3 22/26, h4 20/22, body 17/19
     h1: { fontWeight: 700, fontSize: fluid(36, 4.6, 60), lineHeight: 1.2, letterSpacing: '-0.01em' },
-    h2: { fontWeight: 700, fontSize: fluid(30, 3.4, 42), lineHeight: 1.25 },
-    h3: { fontWeight: 600, fontSize: fluid(23, 2.2, 28), lineHeight: 1.3 },
-    h4: { fontWeight: 600, fontSize: fluid(20, 1.8, 24), lineHeight: 1.35 },
+    h2: { fontWeight: 600, fontSize: fluid(30, 3.2, 40), lineHeight: 1.3 },
+    h3: { fontWeight: 600, fontSize: fluid(22, 2, 26), lineHeight: 1.4 },
+    h4: { fontWeight: 500, fontSize: fluid(20, 1.7, 22), lineHeight: 1.4 },
     h5: { fontWeight: 600, fontSize: fluid(18, 1.5, 21), lineHeight: 1.35 },
     h6: { fontWeight: 600, fontSize: fluid(17, 1.3, 19), lineHeight: 1.35 },
     subtitle1: { fontSize: fluid(17, 1.5, 21), lineHeight: 1.7, fontWeight: 400 },
-    body1: { fontSize: fluid(17, 1.3, 19), lineHeight: 1.8 },
-    body2: { fontSize: fluid(15, 1.1, 16), lineHeight: 1.8 },
+    body1: { fontWeight: 400, fontSize: fluid(17, 1.3, 19), lineHeight: 1.8 },
+    body2: { fontWeight: 400, fontSize: fluid(15, 1.1, 16), lineHeight: 1.8 },
     button: { fontWeight: 600 },
   },
   shape: { borderRadius: 6 },

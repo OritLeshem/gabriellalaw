@@ -15,13 +15,16 @@ export default function PracticePreview() {
     <Box
       component="section"
       aria-labelledby="practice-preview-title"
-      sx={{ bgcolor: cream, py: sectionPy }}
+      // the introduction above ends on its own full section padding, and both
+      // bands are the same cream, so a second full padding here only opened a
+      // dead stretch of background. The top is trimmed; the foot is not.
+      sx={{ bgcolor: cream, pt: { xs: 7, md: 2.5 }, pb: sectionPy }}
     >
       <Container>
-        <Typography id="practice-preview-title" variant="h2" sx={{ color: green, mb: 2.5 }}>
+        <Typography id="practice-preview-title" variant="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
           {title}
         </Typography>
-        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 5, md: 9 } }}>
+        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 3.5, md: 5 } }}>
           {lead}
         </Typography>
 
@@ -34,8 +37,8 @@ export default function PracticePreview() {
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
             // the whitespace is the design here: nothing else separates the columns
-            columnGap: { md: 8 },
-            rowGap: { xs: 6, md: 0 },
+            columnGap: { md: 7 },
+            rowGap: { xs: 4, md: 0 },
           }}
         >
           {items.map((it, i) => (
@@ -72,11 +75,11 @@ export default function PracticePreview() {
                 <Typography
                   variant="h3"
                   component="h3"
-                  sx={{ color: green, mb: 1.75, fontSize: { xs: '1.3rem', md: '1.5rem' } }}
+                  sx={{ color: green, mb: { xs: 2, md: 2.5 }, fontSize: { xs: '1.3rem', md: '1.5rem' } }}
                 >
                   {it.title}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary', mb: 3 }}>{it.body}</Typography>
+                <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>{it.body}</Typography>
                 {/* pushed to the foot so the three links sit on one line */}
                 <Box
                   className="preview-link"

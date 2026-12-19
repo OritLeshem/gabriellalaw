@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { home } from '../content/site'
 import { green, greenSoft, cream, sectionPy, textMax } from '../theme/theme'
-import ExperienceSection from '../components/ExperienceSection'
 import PracticePreview from '../components/PracticePreview'
 import MediaPreview from '../components/MediaPreview'
 import FaqSection from '../components/FaqSection'
@@ -68,10 +67,22 @@ export default function Home() {
             component="p"
             sx={{
               mt: { xs: 3, md: 3.5 },
+              fontSize: { xs: '1.25rem', md: '1.625rem' },
+              fontWeight: 700,
+              lineHeight: 1.3,
+            }}
+          >
+            {home.heroName}
+          </Typography>
+          <Typography
+            component="p"
+            sx={{
+              mt: { xs: 1.5, md: 2 },
               maxWidth: textMax,
               mx: 'auto',
-              fontSize: { xs: '1.0625rem', md: '1.3125rem' },
+              fontSize: { xs: '1rem', md: '1.125rem' },
               lineHeight: 1.7,
+              opacity: 0.92,
             }}
           >
             {home.heroCredential.map((line, j, all) => (
@@ -86,7 +97,7 @@ export default function Home() {
           </Typography>
           <Typography
             sx={{
-              mt: { xs: 2, md: 2.5 },
+              mt: { xs: 2.5, md: 3 },
               maxWidth: textMax,
               mx: 'auto',
               fontSize: { xs: '1.0625rem', md: '1.25rem' },
@@ -105,7 +116,9 @@ export default function Home() {
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', md: '1.5fr 1fr' },
-              gap: { xs: 2, md: 6 },
+              // the text column's own pb already supplies the mobile step down to
+              // the portrait, so only the desktop column gap is set here
+              gap: { xs: 2, md: 7 },
               // the two columns are centred against each other: the text group
               // sits level with the portrait rather than riding above it
               alignItems: 'center',
@@ -146,7 +159,7 @@ export default function Home() {
                     fontWeight: 600,
                     color: greenSoft,
                     fontSize: '1rem',
-                    mb: { xs: 3, md: 4 },
+                    mb: { xs: 3.5, md: 5 },
                   }}
                 >
                   {home.introRole}
@@ -157,7 +170,7 @@ export default function Home() {
                     sx={{
                       color: 'text.secondary',
                       maxWidth: textMax,
-                      mb: i < home.introBody.length - 1 ? { xs: 2.5, md: 3 } : 0,
+                      mb: i < home.introBody.length - 1 ? { xs: 2, md: 2.5 } : 0,
                     }}
                   >
                     {p}
@@ -223,7 +236,6 @@ export default function Home() {
         </Container>
       </Box>
 
-      <ExperienceSection title={home.experienceTitle} />
       <PracticePreview />
       <MediaPreview />
       <FaqSection title={home.faqTitle} />

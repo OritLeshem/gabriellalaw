@@ -12,10 +12,10 @@ export default function MediaPreview() {
   return (
     <Box component="section" aria-labelledby="media-preview-title" sx={{ bgcolor: cream, py: sectionPy }}>
       <Container>
-        <Typography id="media-preview-title" variant="h2" sx={{ color: green, mb: 2.5 }}>
+        <Typography id="media-preview-title" variant="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
           {title}
         </Typography>
-        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 4, md: 6 } }}>{lead}</Typography>
+        <Typography sx={{ color: 'text.secondary', maxWidth: textMax, mb: { xs: 3.5, md: 5 } }}>{lead}</Typography>
 
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: { xs: 3.5, md: 4 } }}>
           {press.items.map((p) => (
@@ -42,10 +42,10 @@ export default function MediaPreview() {
                 )}
               </Box>
               <Box>
-                <Typography variant="h3" component="h3" sx={{ color: green, fontSize: { xs: '1.25rem', md: '1.4rem' }, mb: 1.25 }}>
+                <Typography variant="h3" component="h3" sx={{ color: green, fontSize: { xs: '1.25rem', md: '1.4rem' }, mb: { xs: 2, md: 2.5 } }}>
                   {p.title}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary', mb: 1.75, maxWidth: textMax }}>{p.body}</Typography>
+                <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax }}>{p.body}</Typography>
                 <Box
                   component="a"
                   href={p.href}

@@ -10,7 +10,7 @@ export default function Accessibility() {
     <>
       <Box sx={{ bgcolor: green, color: cream, py: sectionPy }}>
         <Container>
-          <Typography variant="h1" sx={{ color: cream, mb: 1.5 }}>
+          <Typography variant="h1" sx={{ color: cream, mb: { xs: 2, md: 2.5 } }}>
             {a11y.title}
           </Typography>
           <Typography sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, opacity: 0.92 }}>
@@ -23,18 +23,18 @@ export default function Accessibility() {
         <Container>
           <Box sx={{ maxWidth: 860, mx: 'auto' }}>
             {a11y.intro.map((t) => (
-              <Typography key={t} sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2.5 }}>
+              <Typography key={t} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                 {t}
               </Typography>
             ))}
 
             {a11y.sections.map((s) => (
               <Box key={s.title} sx={{ mt: { xs: 4, md: 5.5 } }}>
-                <Typography variant="h3" component="h2" sx={{ color: green, mb: 2 }}>
+                <Typography variant="h3" component="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
                   {s.title}
                 </Typography>
                 {s.paras?.map((t) => (
-                  <Typography key={t} sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2 }}>
+                  <Typography key={t} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                     {t}
                   </Typography>
                 ))}
@@ -46,7 +46,7 @@ export default function Accessibility() {
                           aria-hidden
                           sx={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', bgcolor: greenSoft, mt: '10px' }}
                         />
-                        <Typography sx={{ color: 'text.secondary', lineHeight: 1.85 }}>{t}</Typography>
+                        <Typography sx={{ color: 'text.secondary' }}>{t}</Typography>
                       </Box>
                     ))}
                   </Box>
@@ -64,10 +64,10 @@ export default function Accessibility() {
                 p: { xs: 3, md: 4.5 },
               }}
             >
-              <Typography variant="h3" component="h2" sx={{ color: green, mb: 2 }}>
+              <Typography variant="h3" component="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
                 {a11y.feedback.title}
               </Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 3 }}>
+              <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                 {a11y.feedback.body}
               </Typography>
 

@@ -83,7 +83,7 @@ export default function Header() {
             py: { xs: 1.5, md: 1.75 },
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 2 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: { xs: 1.25, sm: 2 } }}>
             <Box component={RouterLink} to="/" sx={{ color: '#fff' }}>
               <Logo />
             </Box>

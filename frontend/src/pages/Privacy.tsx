@@ -14,7 +14,7 @@ function Bullets({ items }: { items: string[] }) {
             aria-hidden
             sx={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', bgcolor: greenSoft, mt: '10px' }}
           />
-          <Typography sx={{ color: 'text.secondary', lineHeight: 1.85 }}>{t}</Typography>
+          <Typography sx={{ color: 'text.secondary' }}>{t}</Typography>
         </Box>
       ))}
     </Box>
@@ -26,7 +26,7 @@ export default function Privacy() {
     <>
       <Box sx={{ bgcolor: green, color: cream, py: sectionPy }}>
         <Container>
-          <Typography variant="h1" sx={{ color: cream, mb: 1.5 }}>
+          <Typography variant="h1" sx={{ color: cream, mb: { xs: 2, md: 2.5 } }}>
             {privacy.title}
           </Typography>
           <Typography sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, opacity: 0.92 }}>
@@ -39,7 +39,7 @@ export default function Privacy() {
         <Container>
           <Box sx={{ maxWidth: 860, mx: 'auto' }}>
             {privacy.intro.map((t) => (
-              <Typography key={t} sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2.5 }}>
+              <Typography key={t} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                 {t}
               </Typography>
             ))}
@@ -49,22 +49,22 @@ export default function Privacy() {
                 <Typography
                   variant="h3"
                   component="h2"
-                  sx={{ color: green, mb: 2 }}
+                  sx={{ color: green, mb: { xs: 2, md: 2.5 } }}
                 >
                   {s.title}
                 </Typography>
                 {'paras' in s &&
                   s.paras?.map((t) => (
-                    <Typography key={t} sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2 }}>
+                    <Typography key={t} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                       {t}
                     </Typography>
                   ))}
                 {'intro' in s && s.intro && (
-                  <Typography sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2 }}>{s.intro}</Typography>
+                  <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>{s.intro}</Typography>
                 )}
                 {'items' in s && s.items && <Bullets items={s.items} />}
                 {'after' in s && s.after && (
-                  <Typography sx={{ color: 'text.secondary', lineHeight: 1.95, mt: 2.5 }}>{s.after}</Typography>
+                  <Typography sx={{ color: 'text.secondary', mt: { xs: 2, md: 2.5 } }}>{s.after}</Typography>
                 )}
               </Box>
             ))}
@@ -81,11 +81,11 @@ export default function Privacy() {
               <Typography
                 variant="h3"
                 component="h2"
-                sx={{ color: green, mb: 2 }}
+                sx={{ color: green, mb: { xs: 2, md: 2.5 } }}
               >
                 {privacy.contactTitle}
               </Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.95, mb: 2.5 }}>
+              <Typography sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 } }}>
                 {privacy.contactBody}
               </Typography>
               <Box sx={{ display: 'grid', gap: 1 }}>

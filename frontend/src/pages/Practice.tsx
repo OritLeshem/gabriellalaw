@@ -46,11 +46,11 @@ export default function Practice() {
       <Box component="section" aria-labelledby="practice-intro-title" sx={{ pt: sectionPy, pb: { xs: 2, md: 3 } }}>
         <Container>
           <Box sx={{ maxWidth: 900, mx: 'auto' }}>
-            <Typography id="practice-intro-title" variant="h2" sx={{ color: green, mb: 3 }}>
+            <Typography id="practice-intro-title" variant="h2" sx={{ color: green, mb: { xs: 3.5, md: 5 } }}>
               {practice.intro.title}
             </Typography>
             {practice.intro.paras.map((p) => (
-              <Typography key={p} sx={{ color: 'text.secondary', mb: 2.5, maxWidth: textMax }}>
+              <Typography key={p} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax }}>
                 {p}
               </Typography>
             ))}
@@ -71,7 +71,7 @@ export default function Practice() {
                 onToggle={() => toggle(it.id)}
               >
                 {it.paragraphs.map((p) => (
-                  <Typography key={p} sx={{ color: 'text.secondary', mb: 2, maxWidth: textMax, '&:last-of-type': { mb: 0 } }}>
+                  <Typography key={p} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax, '&:last-of-type': { mb: 0 } }}>
                     {p}
                   </Typography>
                 ))}

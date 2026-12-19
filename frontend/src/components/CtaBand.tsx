@@ -10,7 +10,8 @@ export default function CtaBand({
   supporting,
   attribution,
 }: {
-  text: string
+  /** one string, or one entry per line when the breaks have to hold */
+  text: string | string[]
   /** a quieter line under the statement */
   supporting?: string
   /** a name under a quote */
@@ -20,8 +21,17 @@ export default function CtaBand({
     <Box component="section" sx={{ bgcolor: green, color: '#fff', py: sectionPy }}>
       <Container>
         <Box sx={{ maxWidth: 820, mx: 'auto', textAlign: 'center' }}>
-          <Typography variant="h3" component="p" sx={{ lineHeight: 1.4 }}>
-            {text}
+          <Typography variant="h3" component="p">
+            {(Array.isArray(text) ? text : [text]).map((line, j, all) => (
+              // each line is its own block, so it always starts on a new row
+              <Box
+                key={line}
+                component="span"
+                sx={{ display: 'block', mb: j < all.length - 1 ? { xs: 0.5, md: 0.75 } : 0 }}
+              >
+                {line}
+              </Box>
+            ))}
           </Typography>
           {supporting && (
             <Typography sx={{ mt: 2.5, fontSize: { xs: '1.0625rem', md: '1.1875rem' }, lineHeight: 1.8, opacity: 0.9 }}>

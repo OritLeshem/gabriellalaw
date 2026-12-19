@@ -22,10 +22,10 @@ export default function NotFound() {
     >
       <Container>
         <Box sx={{ maxWidth: textMax }}>
-          <Typography variant="h1" sx={{ color: green, mb: 2.5 }}>
+          <Typography variant="h1" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
             {notFound.title}
           </Typography>
-          <Typography sx={{ color: 'text.secondary', mb: { xs: 4, md: 5 } }}>
+          <Typography sx={{ color: 'text.secondary', mb: { xs: 3.5, md: 5 } }}>
             {notFound.body}
           </Typography>
           <Box

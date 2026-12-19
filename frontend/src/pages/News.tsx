@@ -26,7 +26,7 @@ function Case({ item, index }: { item: NewsItem; index: number }) {
         {item.kind}
       </Typography>
 
-      <Typography variant="h3" component="h2" sx={{ color: green, mb: 1.5 }}>
+      <Typography variant="h3" component="h2" sx={{ color: green, mb: { xs: 2, md: 2.5 } }}>
         {item.title}
       </Typography>
 
@@ -47,7 +47,7 @@ function Case({ item, index }: { item: NewsItem; index: number }) {
       <Collapse in={open} timeout="auto" unmountOnExit>
         <Box id={panelId} sx={{ pt: 2.5 }}>
           {rest.map((t) => (
-            <Typography key={t} sx={{ color: 'text.secondary', mb: 2.25, maxWidth: textMax }}>
+            <Typography key={t} sx={{ color: 'text.secondary', mb: { xs: 2, md: 2.5 }, maxWidth: textMax }}>
               {t}
             </Typography>
           ))}
