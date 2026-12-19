@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GL">
-  <rect width="64" height="64" rx="12" fill="#F8F4ED"/>
-  <!-- the GL monogram, from the supplied artwork. Its ink is 111x90 centred at
-       (56.5,50); scaled by 0.43 and translated so it centres on the 64px tile. -->
-  <g transform="translate(7.705 10.5) scale(0.43)">
-    <path fill="#0E3B32" d="M56 7V29H52C49 15 43 10 33 10C20 10 14 23 14 42C14 62 21 73 34 73Q41 73 46 69V52Q46 47 37 47V43H64V47Q58 47 58 52V71Q46 79 32 79C13 79 1 64 1 43C1 21 14 5 33 5C42 5 48 10 50 10Q52 10 53 7Z M63 22H91V26Q82 26 82 32V84Q82 89 88 89C99 89 104 86 108 71H112L109 95H61V91Q70 91 70 85V32Q70 26 63 26Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -9.5 119 119" role="img" aria-label="GL">
+  <!-- Transparent: no tile. The monogram's ink is 111x90 centred at (56.5,50),
+       so the viewBox is a 119 square around that point, leaving an even margin.
+       Green on a light tab bar; cream on a dark one, where green would vanish. -->
+  <style>
+    path { fill: #0E3B32 }
+    @media (prefers-color-scheme: dark) { path { fill: #F8F4ED } }
+  </style>
+  <path d="M56 7V29H52C49 15 43 10 33 10C20 10 14 23 14 42C14 62 21 73 34 73Q41 73 46 69V52Q46 47 37 47V43H64V47Q58 47 58 52V71Q46 79 32 79C13 79 1 64 1 43C1 21 14 5 33 5C42 5 48 10 50 10Q52 10 53 7Z M63 22H91V26Q82 26 82 32V84Q82 89 88 89C99 89 104 86 108 71H112L109 95H61V91Q70 91 70 85V32Q70 26 63 26Z"/>
 </svg>
