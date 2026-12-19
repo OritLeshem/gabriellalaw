@@ -64,9 +64,15 @@ function RouteEffects() {
   return null
 }
 
+/* On GitHub Pages every page sits under /gabriellalaw/, so the router has
+ * to know that prefix or no route would ever match. Vite fills BASE_URL in
+ * at build time: '/' when running locally, '/gabriellalaw/' in the build.
+ * The trailing slash is trimmed because the router wants it without. */
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <RouteEffects />
       <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         {/* WCAG 2.4.1 - lets keyboard and screen-reader users jump the header */}
