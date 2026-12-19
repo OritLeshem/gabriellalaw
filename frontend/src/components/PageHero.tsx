@@ -25,6 +25,13 @@ export const cornerScrim =
 
 /** the same wash, carried further and heavier, for a hero whose photograph is
  *  bright enough to swallow the standard one - the sunlit atrium on /about. */
+/** the wash carried right across, never fading out: for a hero whose
+ *  photograph stays bright under a long block of text. The far end keeps
+ *  a thin 0.22 veil - enough to hold the type, light enough to leave the
+ *  photograph showing through. */
+export const cornerScrimFull =
+  'linear-gradient(to bottom right, rgba(14,59,50,0.945) 0%, rgba(14,59,50,0.860) 24%, rgba(14,59,50,0.704) 44%, rgba(14,59,50,0.516) 64%, rgba(14,59,50,0.329) 84%, rgba(14,59,50,0.22) 100%)'
+
 export const cornerScrimStrong =
   'linear-gradient(to bottom right, rgba(14,59,50,0.93) 0%, rgba(14,59,50,0.82) 24%, rgba(14,59,50,0.62) 44%, rgba(14,59,50,0.38) 64%, rgba(14,59,50,0.14) 84%, rgba(14,59,50,0) 100%)'
 
@@ -49,7 +56,7 @@ export default function PageHero({
   /** lay brand green over the corner the type starts in, for a bright photo.
    *  'strong' carries it further and heavier, for a photograph bright enough
    *  to swallow the standard wash. */
-  scrim?: boolean | 'strong'
+  scrim?: boolean | 'strong' | 'full'
 }) {
   return (
     <Box
@@ -82,7 +89,8 @@ export default function PageHero({
           sx={{
             position: 'absolute',
             inset: 0,
-            background: scrim === 'strong' ? cornerScrimStrong : cornerScrim,
+            background:
+              scrim === 'full' ? cornerScrimFull : scrim === 'strong' ? cornerScrimStrong : cornerScrim,
           }}
         />
       )}

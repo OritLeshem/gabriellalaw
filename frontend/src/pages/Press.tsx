@@ -202,7 +202,7 @@ export default function Press() {
   const { heroTitle, heroLead, currentPractice, prosecutionArchive, closing } = press
   return (
     <>
-      <PageHero image={camera} title={heroTitle} lead={heroLead} scrim />
+      <PageHero image={camera} title={heroTitle} lead={heroLead} scrim="full" />
 
       <Box component="section" aria-labelledby="press-current" sx={{ bgcolor: cream, py: sectionPy }}>
         <Container>
