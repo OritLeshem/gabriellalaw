@@ -197,19 +197,21 @@ export default function Home() {
               </Box>
             </Box>
 
-            {/* ---- portrait: the left column, standing on the band's foot ---- */}
+            {/* ---- portrait: the left column ---- */}
             <Box
               sx={{
-                position: 'relative',
-                minHeight: { xs: 320, md: 430 },
                 display: 'flex',
-                // the text column is the taller of the two, so centring it does
-                // nothing on its own - it is the portrait that has to move.
-                // She now sits level with the middle of the text instead of
-                // standing on the foot of the band.
-                alignItems: { xs: 'flex-end', md: 'center' },
+                alignItems: 'center',
                 // in RTL flex-end resolves to the LEFT edge, where the design puts her
                 justifyContent: { xs: 'center', md: 'flex-end' },
+                // air around the photograph: it is a smaller object in a wide
+                // column now, not a figure filling it edge to edge
+                px: { xs: 0, md: 3 },
+                pt: { xs: 2, md: 0 },
+                // the columns stack on a phone, so the photograph needs its own
+                // step down to the next band; on desktop the grid centres it
+                // against the taller text column
+                pb: { xs: 7, md: 0 },
               }}
             >
               <Box
@@ -217,18 +219,16 @@ export default function Home() {
                 src={gabi}
                 alt="עו״ד גבריאלה ליברמן"
                 loading="lazy"
-                width={1100}
-                height={904}
+                width={819}
+                height={1024}
                 sx={{
-                  position: 'relative',
-                  zIndex: 1,
                   display: 'block',
-                  width: { xs: 'min(300px, 100%)', md: '122%' },
+                  // a photograph carrying its own background, not a cut-out:
+                  // it sits inside the column instead of bleeding off the page
+                  width: { xs: 'min(250px, 100%)', md: '100%' },
+                  maxWidth: { md: 350 },
                   height: 'auto',
-                  maxWidth: { md: 'none' },
-                  // in RTL the page's left edge is inline-END
-                  marginInlineEnd: { md: '-22%' },
-                  marginBottom: { xs: '-8px', md: 0 },
+                  borderRadius: '16px',
                 }}
               />
             </Box>
